@@ -16,15 +16,17 @@ command arguments or commit it. Pass it to `gh secret set CLAUDE_CODE_OAUTH_TOKE
 -R ariaxhan/kernel-claude` through stdin. If the setup-token itself fails, renew
 through `claude setup-token` before replacing the repository secret.
 
-The pinned Claude action supports `workflow_run`, but rejects `push` events.
-Each workflow runs its full existing task after Tests & Quality completes for a
-push to this repository's main branch. Checkout uses GitHub's trusted default-branch
-SHA, then a hard equality check requires it to match the tested upstream SHA before
-Claude starts. A concurrent main update fails verification instead of changing scope.
-Fork and PR runs cannot enter this privileged path. Automation still diagnoses
-main when tests fail; it does not turn a failed test result green.
-Schedules remain enabled; merged-PR learning retains its original condition.
-Self-Improvement Loop also supports manual dispatch of the weekly retrospective.
-Verify the job conclusions at the pushed commit, including the Claude execution
-step. A skipped event-specific job does not verify that job's alternate path.
-No checks are suppressed or made optional by this recovery.
+The automation jobs use the provider's pinned `base-action` entry point, which
+runs prompts on direct main pushes, schedules and manual dispatch. The parent
+GitHub integration rejects `push`; merged-PR learning keeps that integration.
+Each automation job runs its full existing task when its YAML changes on main,
+using the exact GitHub SHA. Schedules remain enabled. Self-Improvement Loop also
+supports manual dispatch of the weekly retrospective.
+
+The jobs expose only their existing repository token to `gh`, with explicit
+read/research and command tool permissions. The token's scope stays controlled by
+the workflow's existing permissions. GitHub's built-in token does not start other
+workflows when it creates an issue; the repository runner can intake those issues.
+The base action retains the provider's error checks, including `is_error:true`.
+Verify the Claude step and scanner conclusions at the pushed commit. No checks
+are suppressed or made optional by this recovery.

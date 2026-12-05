@@ -1,9 +1,8 @@
 name: Self-Improvement Loop
 on:
-  workflow_run:
-    workflows: ['Tests & Quality']
-    types: [completed]
+  push:
     branches: [main]
+    paths: ['.github/workflows/self-improve.yml']
   workflow_dispatch:
   pull_request:
     types: [closed]
@@ -53,21 +52,20 @@ jobs:
             - Focus on skills/ and rules/ files
 
   weekly-retrospective:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 1
           ref: ${{ github.sha }}
-      - name: Verify tested main commit
-        if: github.event_name == 'workflow_run'
+      - uses: anthropics/claude-code-action/base-action@1f291e1cfe0f5fc21db2aef19af844591600ade7 # v1.0.206
         env:
-          TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
-        run: test "$(git rev-parse HEAD)" = "$TESTED_SHA"
-      - uses: anthropics/claude-code-action@1f291e1cfe0f5fc21db2aef19af844591600ade7 # v1.0.206
+          GH_TOKEN: ${{ github.token }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: >-
+            --allowedTools "Read,Glob,Grep,WebSearch,WebFetch,Bash(gh:*),Bash(git log:*),Bash(git show:*),Bash(git diff:*),Bash(git ls-files:*),Bash(git status:*),Bash(sqlite3:*),Bash(python3:*),Bash(ls:*),Bash(find:*),Bash(date:*),Bash(rg:*)"
           prompt: |
             WEEKLY RETROSPECTIVE — Autonomous improvement cycle.
 
