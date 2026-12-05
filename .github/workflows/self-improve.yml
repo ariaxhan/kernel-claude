@@ -1,5 +1,9 @@
 name: Self-Improvement Loop
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/self-improve.yml']
+  workflow_dispatch:
   pull_request:
     types: [closed]
     branches: [main]
@@ -48,7 +52,7 @@ jobs:
             - Focus on skills/ and rules/ files
 
   weekly-retrospective:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

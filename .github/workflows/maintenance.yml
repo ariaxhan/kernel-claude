@@ -1,5 +1,8 @@
 name: Maintenance
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/maintenance.yml']
   schedule:
     # Daily 6am UTC — health check
     - cron: '0 6 * * *'

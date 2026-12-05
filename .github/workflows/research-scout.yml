@@ -1,5 +1,8 @@
 name: Research Scout
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/research-scout.yml']
   schedule:
     # Wednesday and Saturday 2pm UTC — research sweeps
     - cron: '0 14 * * 3,6'
