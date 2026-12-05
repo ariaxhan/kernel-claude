@@ -649,6 +649,9 @@ cmd_write_end() {
   [ -z "$content" ] && { echo "Usage: agentdb write-end <json> [agent]"; exit 1; }
   [ ! -f "$DB" ] && cmd_init >/dev/null
 
+  # Validate and persist optional provider cost before accepting the checkpoint.
+  python3 "$SCHEMA_DIR/cost.py" "$DB" write "$content" --agent "$agent" || return $?
+
   local safe_content safe_agent
   safe_content=$(sql_escape "$content")
   safe_agent=$(sql_escape "$agent")
@@ -1538,6 +1541,11 @@ cmd_health() {
   fi
 }
 
+cmd_cost() {
+  [ ! -f "$DB" ] && cmd_init >/dev/null
+  python3 "$SCHEMA_DIR/cost.py" "$DB" report "$@"
+}
+
 cmd_metrics() {
   [ ! -f "$DB" ] && { echo "No DB at $DB"; exit 1; }
 
@@ -1551,6 +1559,10 @@ cmd_metrics() {
   local session_count avg_duration_s
   session_count=$(db_exec "SELECT COUNT(*) FROM events WHERE category='session' AND event='session:start' AND ts > datetime('now', '-${days} days');" 2>/dev/null || echo "0")
   avg_duration_s=$(db_exec "SELECT COALESCE(ROUND(AVG(duration_ms) / 1000.0, 0), 0) FROM events WHERE category='session' AND event='session:end' AND duration_ms IS NOT NULL AND ts > datetime('now', '-${days} days');" 2>/dev/null || echo "0")
+
+  echo "## Cost"
+  cmd_cost --days "$days"
+  echo ""
 
   echo "## Sessions"
   echo "  Count: $session_count | Avg duration: ${avg_duration_s}s"
@@ -2749,6 +2761,7 @@ case "${1:-help}" in
   done)        shift; cmd_done "$@" ;;
   health)      cmd_health ;;
   metrics)     shift; cmd_metrics "$@" ;;
+  cost)        shift; cmd_cost "$@" ;;
   wtf)         cmd_wtf ;;
   timeline)    shift; cmd_timeline "$@" ;;
   guide)       cmd_guide ;;
@@ -2813,6 +2826,7 @@ case "${1:-help}" in
     echo "TELEMETRY (after migration 003):"
     echo "  emit <cat> <event> [ms] [json]  Record telemetry event"
     echo "  health                  System health check"
+    echo "  cost [--days N] [--json]  Provider cost snapshots and agent/lane breakdown"
     echo "  metrics [days]              Observability dashboard (default: 7 days)"
     echo ""
     echo "SITUATIONAL AWARENESS:"

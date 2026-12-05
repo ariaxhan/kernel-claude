@@ -33,7 +33,7 @@ SUITE_PATHS=(
   "corpus:hooks/ tests/corpus/"
   "hooks:hooks/hooks.json hooks/scripts/session-start hooks/scripts/common.sh .claude-plugin/"
   "runtime_upgrade:hooks/scripts/common.sh scripts/select-runtime"
-  "agentdb:orchestration/agentdb/"
+  "agentdb:orchestration/agentdb/ tests/test_agentdb_cost.py"
   "migrations:orchestration/agentdb/"
   "manifest:schemas/ orchestration/manifest/ tests/fixtures/manifests/"
   "governance:governance/ scripts/generate- scripts/adjudicate hooks/scripts/session-start .claude-plugin/ CLAUDE.md AGENTS.md tests/test_governance.py tests/test_adjudicate.py tests/kernel9/test_adapters.py"
@@ -202,6 +202,10 @@ test_agentdb_write_end() {
   local output
   output=$(agentdb write-end '{"did":"test","learned":["thing"]}')
   assert_contains "$output" "Checkpoint"
+}
+
+test_agentdb_cost() {
+  python3 "$PLUGIN_ROOT/tests/test_agentdb_cost.py"
 }
 
 test_agentdb_recall_defaults_to_pure_fts() {
@@ -711,6 +715,7 @@ run_test_suite() {
       run_test "learn pattern shows in read-start" test_agentdb_learn_pattern
       run_test "learning dedup reinforces existing" test_learning_dedup_reinforces
       run_test "write-end creates checkpoint" test_agentdb_write_end
+      run_test "write-end cost ledger and metrics" test_agentdb_cost
       run_test "recall returns what was written" test_agentdb_recall_defaults_to_pure_fts
       run_test "recall excludes archived rows" test_recall_excludes_archived
       run_test "recall hides human_only learnings" test_recall_hides_human_only
