@@ -18,7 +18,9 @@ through `claude setup-token` before replacing the repository secret.
 
 The pinned Claude action supports `workflow_run`, but rejects `push` events.
 Each workflow runs its full existing task after Tests & Quality completes for a
-push to this repository's main branch, checking out that upstream run's exact SHA.
+push to this repository's main branch. Checkout uses GitHub's trusted default-branch
+SHA, then a hard equality check requires it to match the tested upstream SHA before
+Claude starts. A concurrent main update fails verification instead of changing scope.
 Fork and PR runs cannot enter this privileged path. Automation still diagnoses
 main when tests fail; it does not turn a failed test result green.
 Schedules remain enabled; merged-PR learning retains its original condition.
