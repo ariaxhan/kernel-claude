@@ -40,3 +40,25 @@ kernel-manifest validate | latest | divergence | preflight | compile | resume | 
 
 Schemas live in [`schemas/`](../schemas/); declarative workflow definitions live in
 [`workflows/`](../workflows/).
+
+## Optional Claude Code Code Mode
+
+For batched reads, try a fresh interactive terminal session:
+
+```sh
+CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude
+```
+
+Experimental, off by default. Confirm activation in the startup banner. Filter results
+in JavaScript before returning them. Remove the variable or set it to `0` for new
+ordinary sessions; Code Mode sessions require it on to resume. This does not enable
+Code Mode in Codex, Gemini, or headless `claude -p` runners.
+
+Per-call permission rules and `PreToolUse` hooks still apply. Auto mode classifies the
+script, not each computed call. Hook failures can continue unless command/HTTP hooks
+set `onFailure: "block"`; verify that behavior before protected work. This pilot does
+not certify KERNEL hook compatibility or change installed settings.
+
+The [local pilot](code-mode-pilot.md) measured 40,349 to 16,173 tokens of post-tool
+input growth. One scout pair supports a limited read-only trial, not universal savings.
+See [Anthropic's requirements and safety details](https://code.claude.com/docs/en/code-mode).

@@ -1,5 +1,5 @@
 <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
-     source-sha256: fd3a4b7a7e911d3c07c7e1714967a324e656eb4ff72ca0d05666dd9493be4f6f; adapter: claude -->
+     source-sha256: f18271799c1c663f7baff59b74cff76cb423810f9bc06ff06bc58a02c4e41d15; adapter: claude -->
 <kernel version="9.11.0">
 
 
@@ -320,6 +320,12 @@ reviewed the claim.</rule>
   <rule>Batch independent calls. Reads, greps, status checks and unrelated probes that do not
     feed each other go in ONE message, or one Bash invocation joined by `;`. Serial round trips
     for independent facts are the single largest recoverable cost in the log.</rule>
+  <rule>Claude Code interactive sessions may opt into experimental Code Mode with
+    `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude` for batched reads. Filter results in JavaScript.
+    The local scout pilot reduced post-tool input growth from 40,349 to 16,173 tokens;
+    see docs/code-mode-pilot.md for method and limits. Keep manual batching elsewhere.
+    Per-call hooks/rules still apply; verify fail-closed hook behavior before protected work.
+    Never enable globally or infer universal savings from this pilot.</rule>
   <rule>Never foreground a command that historically takes over a minute. Test suites, builds,
     deploys, clones and installs start in the background, then wait on a CONDITION
     (`until <check>; do sleep 5; done`), never a fixed loop. Measured: a 30-iteration poll burned

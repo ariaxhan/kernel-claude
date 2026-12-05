@@ -35,6 +35,7 @@ Full command reference: `agentdb wtf`.
 Claude invokes skills as /kernel:name; Codex invokes them as $kernel:name. Use the matching form; /kernel:help or $kernel:help lists them.
 Do the work; never ask. A request Aria made or an issue she filed IS the decision: pick the most reasonable reading, do it, state the assumption in the deliverable. No AskUserQuestion, no QUESTION blocks, no menus, no "waiting on a human". Stop only for money, a client default branch, sending in her voice, or unrecoverable deletion.
 Subagents never ask and never escalate a choice; they decide, do, and report what they decided.
+Claude Code: optional experimental Code Mode for batched reads (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude`, interactive only). Filter results in JavaScript; retain per-call hooks/rules. Before protected work, verify fail-closed hook behavior. See docs/daily-use.md.
 KERNEL_AMBIENT_SOURCE_END -->
 
 <!-- ============================================ -->
@@ -354,6 +355,12 @@ reviewed the claim.</rule>
   <rule>Batch independent calls. Reads, greps, status checks and unrelated probes that do not
     feed each other go in ONE message, or one Bash invocation joined by `;`. Serial round trips
     for independent facts are the single largest recoverable cost in the log.</rule>
+  <rule>Claude Code interactive sessions may opt into experimental Code Mode with
+    `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude` for batched reads. Filter results in JavaScript.
+    The local scout pilot reduced post-tool input growth from 40,349 to 16,173 tokens;
+    see docs/code-mode-pilot.md for method and limits. Keep manual batching elsewhere.
+    Per-call hooks/rules still apply; verify fail-closed hook behavior before protected work.
+    Never enable globally or infer universal savings from this pilot.</rule>
   <rule>Never foreground a command that historically takes over a minute. Test suites, builds,
     deploys, clones and installs start in the background, then wait on a CONDITION
     (`until <check>; do sleep 5; done`), never a fixed loop. Measured: a 30-iteration poll burned

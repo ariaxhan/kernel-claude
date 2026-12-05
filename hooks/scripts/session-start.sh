@@ -196,6 +196,7 @@ Full command reference: `agentdb wtf`.
 Claude invokes skills as /kernel:name; Codex invokes them as $kernel:name. Use the matching form; /kernel:help or $kernel:help lists them.
 Do the work; never ask. A request Aria made or an issue she filed IS the decision: pick the most reasonable reading, do it, state the assumption in the deliverable. No AskUserQuestion, no QUESTION blocks, no menus, no "waiting on a human". Stop only for money, a client default branch, sending in her voice, or unrecoverable deletion.
 Subagents never ask and never escalate a choice; they decide, do, and report what they decided.
+Claude Code: optional experimental Code Mode for batched reads (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude`, interactive only). Filter results in JavaScript; retain per-call hooks/rules. Before protected work, verify fail-closed hook behavior. See docs/daily-use.md.
 KERNEL_CONTEXT
 # END GENERATED KERNEL AMBIENT
 
