@@ -16,7 +16,11 @@ command arguments or commit it. Pass it to `gh secret set CLAUDE_CODE_OAUTH_TOKE
 -R ariaxhan/kernel-claude` through stdin. If the setup-token itself fails, renew
 through `claude setup-token` before replacing the repository secret.
 
-Each workflow runs its full existing task when its YAML changes on main.
+The pinned Claude action supports `workflow_run`, but rejects `push` events.
+Each workflow runs its full existing task after Tests & Quality completes for a
+push to this repository's main branch, checking out that upstream run's exact SHA.
+Fork and PR runs cannot enter this privileged path. Automation still diagnoses
+main when tests fail; it does not turn a failed test result green.
 Schedules remain enabled; merged-PR learning retains its original condition.
 Self-Improvement Loop also supports manual dispatch of the weekly retrospective.
 Verify the job conclusions at the pushed commit, including the Claude execution
