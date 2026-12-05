@@ -10,11 +10,12 @@ on:
     workflows: ["Tests & Quality"]
     types: [completed]
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
-  id-token: write
+permissions: {}
+
+concurrency:
+  group: test-autofix-${{ github.event.workflow_run['head_sha'] }}
+  # Never interrupt a half-applied fix. Coalesce pending retries of the same commit.
+  cancel-in-progress: false
 
 jobs:
   # The main-branch guard lives in this job rather than in autofix's `if:` expression.
@@ -27,6 +28,7 @@ jobs:
   gate:
     if: github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       actions: read
       contents: read
@@ -54,6 +56,12 @@ jobs:
     needs: gate
     if: needs.gate.outputs.on_main == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # Push fix branches.
+      pull-requests: write # Open repair PRs.
+      issues: write # File a diagnosis when a safe fix is unavailable.
+      id-token: write # Required by the action's GitHub App token exchange.
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -62,6 +70,7 @@ jobs:
       - uses: anthropics/claude-code-action@1f291e1cfe0f5fc21db2aef19af844591600ade7 # v1.0.206
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: --max-turns 40
           prompt: |
             The "Tests & Quality" workflow failed on main (run ${{ github.event.workflow_run.id }}).
             Failing commit: ${{ github.event.workflow_run.head_commit.id }}.
