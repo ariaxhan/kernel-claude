@@ -9,7 +9,7 @@ kernel:
   side_effects: writes_repo
   confirmation: on_side_effect
   produces:
-    - kernel.retrospective-result/v2
+    - kernel.retrospective-result/v1
 ---
 
 <skill id="retrospective">
@@ -185,7 +185,7 @@ A row that is neither is a defect in this report.
 <!-- ============================================================ -->
 <phase id="4_record" name="Record, proportionally">
 
-1. `_meta/reports/retrospective-<date>.json` as `kernel.retrospective-result/v2`, carrying
+1. `_meta/reports/retrospective-<date>.json` as `kernel.retrospective-result/v1`, carrying
    `followthrough[]`, the four counts, `recurrences[]`, `mechanisms[]`, and the lens artifacts.
    `mechanisms[]` is what the NEXT run's phase 0 audits, so name each one exactly as installed.
 2. Ledger writes only where the row will be read at a moment that matters. A belief nothing
