@@ -1,0 +1,1 @@
+{"question": "What performs error-time closing when error-loop.py is absent?", "status": "open", "evidence": "Finding 2: nothing performed error-time closing.", "date": "2026-12-05", "source": "https://github.com/ariaxhan/kernel-claude/issues/278", "finding": 2}

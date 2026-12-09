@@ -55,8 +55,8 @@ lines saying so.
 <on_start>
 agentdb read-start
 agentdb recall "<the run's concrete nouns: files, symbols, error text>"
-for L in beliefs patterns anomalies questions; do tail -20 "_meta/ledgers/$L.jsonl" 2>/dev/null; done
-python3 _meta/services/error-loop.py list      # anything still open from error time?
+python3 _meta/services/error-loop.py list || exit $?  # validate scaffold before phase 0
+for L in beliefs patterns anomalies questions; do tail -20 "_meta/ledgers/$L.jsonl" || exit $?; done
 ls -t _meta/reports/retrospective-*.json 2>/dev/null | head -3
 </on_start>
 

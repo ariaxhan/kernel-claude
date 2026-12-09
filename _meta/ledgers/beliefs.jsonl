@@ -1,0 +1,1 @@
+{"belief": "Error-time closing is handled by error-loop.py", "status": "contradicted", "evidence": "Finding 2: _meta/services/ and error-loop.py did not exist.", "date": "2026-12-05", "source": "https://github.com/ariaxhan/kernel-claude/issues/278", "finding": 2}

@@ -3,11 +3,16 @@
 already said it, the session has lost context. Inject a recovery order and ledger the event.
 Input: hook JSON on stdin with prompt + transcript_path. Output: context text on stdout."""
 import json, os, re, sys, time
+from pathlib import Path
 
 SAID = re.compile(r"\b(i (already|just) (said|told|asked)|as i (said|mentioned)|like i said|i told you|"
                   r"again,|still (not|wrong|broken)|as (we|i) (already )?agreed|you forgot|we already|i keep (saying|asking))", re.I)
 WORD = re.compile(r"[\w가-힣]{3,}")
-LEDGER = os.path.expanduser('~/Developer/Vaults/_meta/ledgers/context-loss.jsonl')
+
+
+def ledger_path(hook):
+    root = Path(hook.get('cwd') or os.environ.get('CLAUDE_PROJECT_DIR') or os.getcwd()).resolve()
+    return root / '_meta/ledgers/context-loss.jsonl'
 
 
 def words(text):
@@ -70,13 +75,14 @@ def main():
     if not hit:
         return
     reason, old = hit
+    LEDGER = ledger_path(hook)
     try:
         os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
         with open(LEDGER, 'a') as f:
             f.write(json.dumps({'ts': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'cwd': os.getcwd(),
                                 'transcript': t, 'reason': reason, 'prompt': prompt[:200]}) + '\n')
-    except OSError:
-        pass
+    except OSError as error:
+        print(f"repeat-detector: cannot write ledger: {error}", file=sys.stderr)
     print(f"CONTEXT LOSS: {reason}. Earlier: \"{old[:300]}\"\n"
           "Before answering: 1) re-read that earlier exchange and what you did with it; "
           "2) name in one line what you dropped; 3) do the dropped thing, without re-explaining; "
