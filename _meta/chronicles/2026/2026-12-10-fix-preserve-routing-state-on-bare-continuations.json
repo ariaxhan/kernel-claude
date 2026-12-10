@@ -1,0 +1,25 @@
+{
+  "schema": "chronicle/v1",
+  "date": "2026-12-10",
+  "tier": 2,
+  "title": "fix: preserve routing state on bare continuations (PR #270)\n\nCherry-picked a166a1c; resolved ALL_SUITES conflict with error_loop suite.\n\nRefs #269 Refs #270",
+  "authority": "",
+  "attempted": [
+    "fix: preserve routing state on bare continuations (PR #270)\n\nCherry-picked a166a1c; resolved ALL_SUITES conflict with error_loop suite.\n\nRefs #269 Refs #270"
+  ],
+  "changed": [
+    "orchestration/router/kernel_router.py",
+    "tests/run-tests.sh",
+    "tests/test_kernel_router.py"
+  ],
+  "verified": [
+    "commit 7c2eb32 pushed to git@github.com:ariaxhan/kernel-claude.git main"
+  ],
+  "failed": [],
+  "decisions": [],
+  "open": [],
+  "work_ids": [
+    "https://github.com/ariaxhan/kernel-claude/commit/7c2eb3272058867647e6ac9d04d670687e5bb11a"
+  ],
+  "artifacts": []
+}
