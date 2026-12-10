@@ -57,6 +57,8 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Empty on existing events so their normal tag-mode behavior is preserved.
           prompt: ${{ github.event_name == 'workflow_dispatch' && format('Implement issue #{0} in {1}. Read the issue and its comments using GitHub, follow repository instructions, implement the requested change, run the relevant tests, and open a pull request referencing the issue.', inputs.issue, github.repository) || '' }}
-          claude_args: --max-turns 40
+          claude_args: >-
+            --max-turns 40
+            --append-system-prompt "When committing an issue fix directly to main, include a separate Refs #NNN line in the commit body for each issue actually resolved. Verify the diff against the issue acceptance criteria before claiming it is fixed. Never invent issue references for unrelated commits. Direct self-repair commits remain permitted. Keep the existing PR flow and its Closes references unchanged."
           use_sticky_comment: true
           include_fix_links: true

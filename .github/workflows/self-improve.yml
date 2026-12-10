@@ -75,6 +75,11 @@ jobs:
                - What took multiple iterations?
 
             2. Review open issues:
+               - Inspect main's commits from the last 7 days, including full commit bodies
+                 via the GitHub API (the checkout is shallow). Look for `Refs #NNN` lines.
+               - For each reference to an open issue, verify the landed diff satisfies that
+                 issue's acceptance criteria. Close only after verification, citing the
+                 landed commit URL and the evidence. A reference alone is not proof of a fix.
                - Any stale (>14 days)? Comment asking if still relevant.
                - Any that could be auto-closed? Label 'stale'.
 
