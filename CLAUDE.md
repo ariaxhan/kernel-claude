@@ -1,5 +1,5 @@
 <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
-     source-sha256: f18271799c1c663f7baff59b74cff76cb423810f9bc06ff06bc58a02c4e41d15; adapter: claude -->
+     source-sha256: b4db6f7a13cc8fb48033ba68b9ebf9ceb183f1c8c442a41e3a18174f3de93e8e; adapter: claude -->
 <kernel version="9.11.0">
 
 
@@ -43,7 +43,7 @@ Ask at decision points. A 5-second question saves 5 minutes of wrong-direction w
 <!-- ============================================ -->
 
 <agentdb>
-agentdb recall "<feature> <subsystem> <files/symbols> <error/outcome>" --global  # Before acting
+agentdb recall "FEATURE SUBSYSTEM FILES/SYMBOLS ERROR/OUTCOME" --global  # Before acting
 agentdb read-start                                           # Full audit/resume context only
 agentdb write-end '{"did":"X","next":"Y","blocked":"Z"}'    # ON_END (mandatory)
 agentdb learn failure|pattern "what" "evidence"              # When discovered
@@ -198,12 +198,9 @@ reviewed the claim.</rule>
     rows in a table nobody queries.
   </receipts>
   <hook_carve_outs>
-    Two automated hooks call `git commit --no-verify` intentionally:
-    - hooks/scripts/session-end.sh (SessionEnd batch commit)
-    - hooks/scripts/pre-compact-commit.sh (PreCompact checkpoint)
-    Reason: these hooks run inside the hook chain that --verify would re-invoke, so leaving verify
-    enabled creates an infinite loop. The carve-out is machine-only and limited to these two
-    scripts. If you find yourself reaching for --no-verify anywhere else, stop and fix the gate.
+    No shipped hook calls `git commit --no-verify`. The SessionEnd and PreCompact commit hooks
+    that once carried this carve-out were removed in 9.10.0 (b399d44). If you find yourself
+    reaching for --no-verify, stop and fix the gate.
   </hook_carve_outs>
 </git>
 
@@ -231,7 +228,9 @@ reviewed the claim.</rule>
 
   <skill id="init" kind="operator" no-ambient="true" file="skills/init/SKILL.md">Global KERNEL setup. Run once per machine.</skill>
   <skill id="landing-page" kind="operator" no-ambient="true" file="skills/landing-page/SKILL.md">Guided landing page generator: interview → scaffold → enforce → deploy.</skill>
+  <skill id="simplify" kind="workflow" file="skills/simplify/SKILL.md">Simplify code, plans and systems without losing required outcomes; AST-measured complexity with regression gates.</skill>
   <skill id="help" kind="methodology" file="skills/help/SKILL.md">KERNEL reference + live plugin status.</skill>
+  <skill id="ship" kind="operator" no-ambient="true" file="skills/ship/SKILL.md">Release-gate sequence: validate, review, push, tag.</skill>
   <skill id="governance-sync" kind="operator" no-ambient="true" file="skills/governance-sync/SKILL.md">Explicit audit and safe native instruction adapter generation across Git repositories.</skill>
 
   <rule>Workflow skills must load relevant methodology skills and reference research before executing.</rule>
@@ -244,8 +243,8 @@ reviewed the claim.</rule>
     kernel.context-receipt/v1. CLI: orchestration/manifest/kernel-manifest
     (validate | latest | divergence | preflight | compile | resume | activate | deactivate).
     Context policies: sealed (forbidden globs hook-blocked) | bounded (extra loads
-    ledgered) | advisory. Enforcement: hooks/scripts/guard-context.sh reads the
-    activated manifest — the manifest feeds the hooks, the hooks feed the receipts (I0.15).
+    ledgered) | advisory. Not hook-enforced: the guard-context hook was removed in 9.10.0
+    (b399d44), so sealed/bounded are honored by the agent and checked by kernel-manifest.
     Grounding: EXP-L21 — load-bearing context is flat (~50-70k/decision); resumes
     reconstruct bounded state from manifests, never inherit whole conversations.
   </manifest_runtime>
@@ -328,7 +327,7 @@ reviewed the claim.</rule>
     Never enable globally or infer universal savings from this pilot.</rule>
   <rule>Never foreground a command that historically takes over a minute. Test suites, builds,
     deploys, clones and installs start in the background, then wait on a CONDITION
-    (`until <check>; do sleep 5; done`), never a fixed loop. Measured: a 30-iteration poll burned
+    (`until CHECK; do sleep 5; done`), never a fixed loop. Measured: a 30-iteration poll burned
     591s waiting on a service that was ready in 40, and foregrounded deploys blocked 300-600s
     each while nothing else advanced.</rule>
   <rule>A guard that blocked you is a routing failure, not a retry. When the hook names the
@@ -373,7 +372,7 @@ reviewed the claim.</rule>
     is enforced by external hooks, not by agent honor-system instructions. The agent cannot
     reliably bypass its own rules, but the hook can. If a safety property matters, encode it
     as a PreToolUse / PreCommit hook in `hooks/scripts/`, not as prose in CLAUDE.md.
-    Hook carve-outs are documented in <git><hook_carve_outs>.
+    Hook carve-outs are documented in the git section, hook_carve_outs block.
   </invariant>
 </invariants>
 

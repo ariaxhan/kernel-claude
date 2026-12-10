@@ -179,8 +179,8 @@ python3 scripts/adjudicate.py findings.json --text --strict
 ```
 
 Report what it returns. Do not overrule it, and do not restate its verdict in your own words.
-A PreToolUse gate (`hooks/scripts/verdict-gate.sh`) refuses any verdict whose stated outcome
-disagrees with adjudication of its own findings, so disagreeing is not available to you anyway.
+No hook enforces this (the verdict-gate hook was removed in 9.10.0, b399d44); a verdict that
+disagrees with adjudication of its own findings is invalid.
 </adjudicate>
 
 agentdb verdict pass|fail '{"tested":[...],"evidence":"<actual_output>","big5":"pass|fail","cannot_falsify":[...],"quarantined":[...]}'

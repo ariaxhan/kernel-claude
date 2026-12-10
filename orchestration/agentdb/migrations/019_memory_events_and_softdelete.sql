@@ -42,4 +42,8 @@ CREATE INDEX IF NOT EXISTS idx_mevents_ts      ON memory_events(ts);
 -- here would throw "duplicate column name" when preflight force-re-reads every
 -- migration to repair a dropped table. Record the marker only; let the code own
 -- the column so this file stays idempotent under a force re-read.
-INSERT OR IGNORE INTO _migrations (name) VALUES ('014_memory_events_and_softdelete');
+-- Renumbered from 014 (duplicate of 014_graph_receipt_projection; kernel-claude#289).
+-- Rename the old marker instead of deleting it, so an applied DB keeps one record.
+UPDATE OR IGNORE _migrations SET name='019_memory_events_and_softdelete' WHERE name='014_memory_events_and_softdelete';
+DELETE FROM _migrations WHERE name='014_memory_events_and_softdelete' AND EXISTS (SELECT 1 FROM _migrations WHERE name='019_memory_events_and_softdelete');
+INSERT OR IGNORE INTO _migrations (name) VALUES ('019_memory_events_and_softdelete');
