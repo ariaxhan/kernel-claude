@@ -1,0 +1,24 @@
+{
+  "schema": "chronicle/v1",
+  "date": "2026-12-10",
+  "tier": 2,
+  "title": "feat(retrospective): phase 0 step 0 checks claude.yml actually runs for bot-filed issues\n\nRefs #285",
+  "authority": "",
+  "attempted": [
+    "feat(retrospective): phase 0 step 0 checks claude.yml actually runs for bot-filed issues\n\nRefs #285"
+  ],
+  "changed": [
+    "scripts/claude-loop-check.py",
+    "skills/retrospective/SKILL.md"
+  ],
+  "verified": [
+    "commit 69a7126 pushed to git@github.com:ariaxhan/kernel-claude.git main"
+  ],
+  "failed": [],
+  "decisions": [],
+  "open": [],
+  "work_ids": [
+    "https://github.com/ariaxhan/kernel-claude/commit/69a7126ae12ca24a02eed8b6afb18a493313abea"
+  ],
+  "artifacts": []
+}
