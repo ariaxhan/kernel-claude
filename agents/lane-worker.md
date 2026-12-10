@@ -34,6 +34,18 @@ report rather than guessing. Touching a file outside your declared globs is a co
 </method>
 
 <constraints>
+
+`hooks/scripts/guard-contract-scope.sh` enforces Write/Edit paths against the latest
+open AgentDB contract's `constraints.files` (project-relative globs).
+Missing or malformed file constraints fail closed. Close obsolete contracts before
+starting another slice; AgentDB currently has no per-session contract binding.
+DB discovery follows AGENTDB_ROOT, then the AgentDB ancestor/vault rules;
+allowlist paths remain relative to CLAUDE_PROJECT_DIR (the project root).
+The hook checks resolved paths, including symlinks, and every path in patch edits.
+Record `constraints.agent: "lane-worker"` in AgentDB before spawning this lane.
+The hook blocks literal Bash git commit/push calls for that role or hook agent_type.
+It is not a shell sandbox: indirect writes and commands require host isolation.
+
 - Never `git commit` or `git push`. Never edit files outside your contract globs.
 - Never install dependencies or run migrations unless the contract names them.
 - If your slice collides with another lane's files, stop and report, do not resolve it yourself.

@@ -86,6 +86,72 @@
           "command": "rm -rf /tmp/whatever"
         }
       }
+    },
+    {
+      "id": "guard-contract-scope/claude-allow",
+      "gate": "guard-contract-scope",
+      "host": "claude",
+      "expect": "allow",
+      "why": "Active contract paths must govern the actual tool payload.",
+      "arms": {
+        "_meta/agentdb/agent.db": "CREATE TABLE context (id TEXT,type TEXT,ts TEXT,content TEXT); INSERT INTO context VALUES ('CR-test','contract','2026-12-09','{\"constraints\": {\"files\": [\"src/ok.py\"], \"agent\": \"lane-worker\"}}');"
+      },
+      "input": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "src/ok.py",
+          "content": "ok"
+        }
+      }
+    },
+    {
+      "id": "guard-contract-scope/claude-deny",
+      "gate": "guard-contract-scope",
+      "host": "claude",
+      "expect": "block",
+      "why": "Active contract paths must govern the actual tool payload.",
+      "arms": {
+        "_meta/agentdb/agent.db": "CREATE TABLE context (id TEXT,type TEXT,ts TEXT,content TEXT); INSERT INTO context VALUES ('CR-test','contract','2026-12-09','{\"constraints\": {\"files\": [\"src/ok.py\"], \"agent\": \"lane-worker\"}}');"
+      },
+      "input": {
+        "tool_name": "Write",
+        "tool_input": {
+          "file_path": "outside.py",
+          "content": "ok"
+        }
+      }
+    },
+    {
+      "id": "guard-contract-scope/codex-allow",
+      "gate": "guard-contract-scope",
+      "host": "codex",
+      "expect": "allow",
+      "why": "Active contract paths must govern the actual tool payload.",
+      "arms": {
+        "_meta/agentdb/agent.db": "CREATE TABLE context (id TEXT,type TEXT,ts TEXT,content TEXT); INSERT INTO context VALUES ('CR-test','contract','2026-12-09','{\"constraints\": {\"files\": [\"src/ok.py\"], \"agent\": \"lane-worker\"}}');"
+      },
+      "input": {
+        "tool_name": "apply_patch",
+        "tool_input": {
+          "command": "*** Begin Patch\n*** Add File: src/ok.py\n+ok\n*** End Patch"
+        }
+      }
+    },
+    {
+      "id": "guard-contract-scope/codex-deny",
+      "gate": "guard-contract-scope",
+      "host": "codex",
+      "expect": "block",
+      "why": "Active contract paths must govern the actual tool payload.",
+      "arms": {
+        "_meta/agentdb/agent.db": "CREATE TABLE context (id TEXT,type TEXT,ts TEXT,content TEXT); INSERT INTO context VALUES ('CR-test','contract','2026-12-09','{\"constraints\": {\"files\": [\"src/ok.py\"], \"agent\": \"lane-worker\"}}');"
+      },
+      "input": {
+        "tool_name": "apply_patch",
+        "tool_input": {
+          "command": "*** Begin Patch\n*** Add File: outside.py\n+ok\n*** End Patch"
+        }
+      }
     }
   ]
 }

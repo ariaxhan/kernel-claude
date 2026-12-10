@@ -121,6 +121,34 @@
         "gh"
       ],
       "degraded_mode": "fail-open-loud"
+    },
+    {
+      "id": "guard-contract-scope",
+      "script": "hooks/scripts/guard-contract-scope.sh",
+      "class": "gate",
+      "events": [
+        "PreToolUse"
+      ],
+      "matcher": "Write|Edit|Bash",
+      "external_deps": [
+        "python3"
+      ],
+      "degraded_mode": "fail-closed",
+      "host_shapes": [
+        "claude",
+        "codex"
+      ],
+      "rationale": "Read active AgentDB contract and deny out-of-scope writes and lane publication."
+    },
+    {
+      "id": "guard-contract-scope-parser",
+      "script": "hooks/scripts/guard-contract-scope.py",
+      "class": "library",
+      "events": [],
+      "external_deps": [
+        "python3"
+      ],
+      "degraded_mode": "fail-closed"
     }
   ],
   "$host_shapes_note": "Every hook bound to a tool event receives a DIFFERENT payload shape per host: Claude sends tool_input.content / new_string / command, Codex sends tool_input.command carrying an apply_patch body. host_shapes lists the shapes the hook has been PROVEN against with a corpus case. A hook written against one shape and shipped to both hosts is the #230 defect: detect-secrets read tool_input.patch, Codex sends tool_input.command, and the scanner waved every Codex write through while the suite stayed green."

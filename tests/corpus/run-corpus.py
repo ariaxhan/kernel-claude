@@ -30,6 +30,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -230,6 +231,11 @@ def arm_fixture(arms: dict) -> str:
     for rel, content in arms.items():
         target = Path(repo) / rel
         target.parent.mkdir(parents=True, exist_ok=True)
+        if target.suffix == '.db':
+            # SQLite fixtures are SQL text, never checked-in database binaries.
+            with sqlite3.connect(target) as db:
+                db.executescript(content)
+            continue
         target.write_text(
             content if isinstance(content, str) else json.dumps(content, indent=2)
         )

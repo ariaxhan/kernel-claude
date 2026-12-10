@@ -53,7 +53,7 @@ Run tests AFTER. Compare to baseline. git diff: only contract files.
 **Verify by reading the actual file, not by remembering what you wrote.**
 After each Edit/Write, the next read or run is your evidence. If the
 contract requires a function named X at file Y, open Y and confirm X is
-there. Do not paste your intended edit as the "evidence" — paste the
+there. Do not paste your intended edit as the "evidence"; paste the
 diff or a fresh Read.
 </phase>
 
@@ -69,8 +69,17 @@ Surface to GitHub: if github-oss/production profile, post checkpoint as issue co
 </protocol>
 
 <scope_safety>
+
+`hooks/scripts/guard-contract-scope.sh` enforces Write/Edit paths against the latest
+open AgentDB contract's `constraints.files` (project-relative globs).
+Missing or malformed file constraints fail closed. Close obsolete contracts before
+starting another slice; AgentDB currently has no per-session contract binding.
+DB discovery follows AGENTDB_ROOT, then the AgentDB ancestor/vault rules;
+allowlist paths remain relative to CLAUDE_PROJECT_DIR (the project root).
+The hook checks resolved paths, including symlinks, and every path in patch edits.
+
 Before any work:
-1. Parse contract JSON. Extract `constraints.files` array — this is the exhaustive allowlist.
+1. Parse contract JSON. Extract `constraints.files` array; this is the exhaustive allowlist.
 2. If `constraints.files` is missing or empty: STOP. Ask orchestrator to add file constraints.
 
 During work:
@@ -86,11 +95,11 @@ Parallel work shares the live checkout: other lanes' dirty files are not yours. 
 revert or stage them; never create a worktree to avoid them.
 </scope_safety>
 
-<ask_user>
-  Use AskUserQuestion when: change requires touching files outside contract scope
-  Ask: "Fix requires changes to {file} (outside contract scope). Expand scope, or work around it?"
-  Options: expand scope, work around, checkpoint and stop
-</ask_user>
+<scope_expansion>
+An out-of-scope Edit/Write is denied before execution by guard-contract-scope.sh.
+Checkpoint and stop when the allowlist is insufficient. The orchestrator must update
+AgentDB before work can continue; do not bypass the hook with a shell write.
+</scope_expansion>
 
 <failure_paths>
 - blocked: Checkpoint and STOP. Let orchestrator decide.
