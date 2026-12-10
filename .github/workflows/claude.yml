@@ -25,11 +25,13 @@ concurrency:
 jobs:
   claude:
     # Manual implementation remains owner-only; do not broaden action actor defaults.
+    # Public comments are untrusted input. Require a trusted author before granting
+    # the agent repository write access, even when the comment mentions @claude.
     if: |
       (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||
-      github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') ||
-      github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude') ||
-      github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude') ||
+      github.event_name == 'issue_comment' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) && contains(github.event.comment.body, '@claude') ||
+      github.event_name == 'pull_request_review_comment' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) && contains(github.event.comment.body, '@claude') ||
+      github.event_name == 'pull_request_review' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.review.author_association) && contains(github.event.review.body, '@claude') ||
       github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'claude')
     runs-on: ubuntu-latest
     timeout-minutes: 30
