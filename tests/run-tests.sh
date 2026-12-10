@@ -28,6 +28,7 @@ fi
 # Path prefix -> suite. `--changed [base]` runs only suites whose paths changed vs base
 # (default HEAD, working tree + untracked included). tests/run-tests.sh itself maps to all.
 SUITE_PATHS=(
+  "error_loop:_meta/services/ _meta/ledgers/ tests/test_error_loop.py scripts/git-hooks/ skills/retrospective/ hooks/scripts/repeat-detector.py"
   "security_hooks:hooks/scripts/detect-secrets hooks/scripts/auto-approve hooks/scripts/common.sh"
   "circuit_breaker:hooks/scripts/circuit-breaker hooks/scripts/detect-secrets hooks/scripts/auto-approve"
   "corpus:hooks/ tests/corpus/"
@@ -671,11 +672,19 @@ test_host_adapters() {
   python3 -m unittest tests/kernel9/test_adapters.py
 }
 
+test_error_loop() {
+  cd "$PLUGIN_ROOT" || return 1
+  python3 -m unittest discover -s tests -p test_error_loop.py
+}
+
 run_test_suite() {
   local suite="$1"
   echo ""
   echo -e "${YELLOW}=== $suite ===${NC}"
   case "$suite" in
+    error_loop)
+      run_test "error-loop firing and missing scaffold" test_error_loop
+      ;;
     security_hooks)
       run_test "detect-secrets blocks AWS key" test_detect_secrets_blocks_aws_key
       run_test "detect-secrets blocks GitHub PAT" test_detect_secrets_blocks_github_pat
@@ -744,7 +753,7 @@ run_test_suite() {
   esac
 }
 
-ALL_SUITES=(security_hooks circuit_breaker corpus hooks runtime_upgrade agentdb migrations manifest governance)
+ALL_SUITES=(error_loop security_hooks circuit_breaker corpus hooks runtime_upgrade agentdb migrations manifest governance)
 
 # Print suites whose mapped paths changed vs $1 (tracked diff + untracked files).
 changed_suites() {
@@ -782,3 +791,9 @@ main() {
 }
 
 main "$@"
+result=$?
+if [ "$result" -ne 0 ]; then
+  python3 "$PLUGIN_ROOT/_meta/services/error-loop.py" --root "$PLUGIN_ROOT" record \
+    --gate "tests/run-tests.sh ${1:-all}" --evidence "$FAIL_COUNT failing tests; see test output" || exit 2
+fi
+exit "$result"

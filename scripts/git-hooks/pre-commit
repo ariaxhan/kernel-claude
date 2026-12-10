@@ -1,0 +1,4 @@
+#!/bin/sh
+# Install in a contributor checkout: git config core.hooksPath scripts/git-hooks
+root=$(git rev-parse --show-toplevel) || exit 1
+python3 "$root/_meta/services/error-loop.py" --root "$root" check

@@ -1,0 +1,1 @@
+{"anomaly": "repeat-detector writes to an author-specific absolute ledger path", "evidence": "Finding 2: ~/Developer/Vaults/_meta/ledgers/context-loss.jsonl", "preserve_until_condition": "A portable repo-relative writer passes a firing test.", "date": "2026-12-05", "source": "https://github.com/ariaxhan/kernel-claude/issues/278", "finding": 2}

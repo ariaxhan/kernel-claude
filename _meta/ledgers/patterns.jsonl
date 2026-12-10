@@ -1,0 +1,1 @@
+{"pattern": "Retrospective phases depend on infrastructure that was never built", "evidence": "Finding 2: phases 0, 3, 4 referenced absent ledgers and services.", "date": "2026-12-05", "source": "https://github.com/ariaxhan/kernel-claude/issues/278", "finding": 2}
