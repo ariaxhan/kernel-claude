@@ -1,0 +1,29 @@
+{
+  "schema": "chronicle/v1",
+  "date": "2026-12-10",
+  "tier": 2,
+  "title": "fix: health-check drift (#289) and stop citing removed safety hooks (#290)\n\n- CLAUDE.md/AGENTS.md parse as strict XML (placeholders de-tagged); ship + simplify registered\n- agents/dreamer.md uses tools:\n- migration 014_memory_events_and_softdelete renumbered to 019 (marker renamed, not dropped)\n- guard-context, session-end, pre-compact-commit, verdict-gate (removed in b399d44) no longer cited as enforcement\n\nRefs #289 Refs #290",
+  "authority": "",
+  "attempted": [
+    "fix: health-check drift (#289) and stop citing removed safety hooks (#290)\n\n- CLAUDE.md/AGENTS.md parse as strict XML (placeholders de-tagged); ship + simplify registered\n- agents/dreamer.md uses tools:\n- migration 014_memory_events_and_softdelete renumbered to 019 (marker renamed, not dropped)\n- guard-context, session-end, pre-compact-commit, verdict-gate (removed in b399d44) no longer cited as enforcement\n\nRefs #289 Refs #290"
+  ],
+  "changed": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "_meta/agentdb/agent.db.json",
+    "agents/adversary.md",
+    "agents/dreamer.md",
+    "governance/kernel.md.tmpl",
+    "orchestration/agentdb/migrations/019_memory_events_and_softdelete.sql"
+  ],
+  "verified": [
+    "commit 2fb077a pushed to git@github.com:ariaxhan/kernel-claude.git main"
+  ],
+  "failed": [],
+  "decisions": [],
+  "open": [],
+  "work_ids": [
+    "https://github.com/ariaxhan/kernel-claude/commit/2fb077acb625b59f8afe0cc833009db142d32292"
+  ],
+  "artifacts": []
+}
