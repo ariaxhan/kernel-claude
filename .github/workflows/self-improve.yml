@@ -15,6 +15,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: write
   id-token: write
 
 jobs:
@@ -59,6 +60,10 @@ jobs:
         with:
           fetch-depth: 1
           ref: ${{ github.sha }}
+      - name: Record run start
+        id: started
+        shell: bash
+        run: echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - uses: anthropics/claude-code-action/base-action@1f291e1cfe0f5fc21db2aef19af844591600ade7 # v1.0.206
         env:
           GH_TOKEN: ${{ github.token }}
@@ -99,5 +104,23 @@ jobs:
                - Proposed changes with file paths
                - Label: 'self-improvement', 'claude'
 
-            This issue will auto-trigger implementation via the claude workflow.
+            A later workflow step dispatches the claude workflow for this issue.
             The system improves itself.
+      - name: Dispatch claude.yml for issues filed by this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_STARTED: ${{ steps.started.outputs.at }}
+        shell: bash
+        run: |
+          # Issues created with GITHUB_TOKEN do not fire claude.yml, so dispatch it explicitly.
+          # Dispatch failure fails the run; it never re-creates an issue.
+          status=0
+          for ISSUE_NUMBER in $(gh issue list --repo "$GITHUB_REPOSITORY" --label claude --state open --limit 20 --json number,createdAt --jq ".[] | select(.createdAt >= \"$RUN_STARTED\") | .number"); do
+            if gh workflow run claude.yml --repo "$GITHUB_REPOSITORY" --ref main -f issue="$ISSUE_NUMBER"; then
+              echo "Dispatched claude.yml for issue #$ISSUE_NUMBER"
+            else
+              echo "::error::Failed to dispatch claude.yml for issue #$ISSUE_NUMBER"
+              status=1
+            fi
+          done
+          exit $status

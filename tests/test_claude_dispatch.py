@@ -4,6 +4,9 @@ import os
 import subprocess
 import unittest
 
+import yaml
+
+WF = Path(__file__).resolve().parents[1] / '.github/workflows'
 WORKFLOW = (Path(__file__).resolve().parents[1] / '.github/workflows/claude.yml').read_text()
 
 
@@ -12,9 +15,11 @@ class DispatchSafety(unittest.TestCase):
         self.assertIn('  workflow_dispatch:\n    inputs:\n      issue:', WORKFLOW)
         self.assertIn('        required: true\n        type: string', WORKFLOW)
 
-    def test_dispatch_is_owner_only(self):
-        self.assertIn("(github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||", WORKFLOW)
-        self.assertNotIn('allowed_bots:', WORKFLOW)
+    def test_dispatch_is_owner_or_workflow_bot(self):
+        self.assertIn("(github.event_name == 'workflow_dispatch' && (github.actor == github.repository_owner || github.actor == 'github-actions[bot]')) ||", WORKFLOW)
+        self.assertIn("allowed_bots: ${{ github.event_name == 'workflow_dispatch' && 'github-actions[bot]' || '' }}", WORKFLOW)
+        self.assertNotIn("allowed_bots: '*'", WORKFLOW)
+        self.assertEqual(WORKFLOW.count('["OWNER", "MEMBER", "COLLABORATOR"]'), 3)
         self.assertNotIn('allowed_non_write_users:', WORKFLOW)
 
     def test_issue_validation_rejects_shell_and_prompt_injection(self):
@@ -29,10 +34,24 @@ class DispatchSafety(unittest.TestCase):
                 result = subprocess.run(['bash', '-c', script], env={**os.environ, 'ISSUE_NUMBER': value}, capture_output=True)
                 self.assertEqual(result.returncode, 0)
 
-    def test_prompt_only_changes_dispatch(self):
-        self.assertIn("prompt: ${{ github.event_name == 'workflow_dispatch' && format(", WORKFLOW)
-        self.assertIn("inputs.issue, github.repository) || '' }}", WORKFLOW)
+    def test_all_workflows_parse_and_prompt_not_truncated(self):
+        for name in ['claude', 'maintenance', 'research-scout', 'self-improve']:
+            with self.subTest(name=name):
+                self.assertIsInstance(yaml.safe_load((WF / f'{name}.yml').read_text()), dict)
+        with_ = yaml.safe_load(WORKFLOW)['jobs']['claude']['steps'][-1]['with']
+        for text in ['${{', '}}', 'Implement issue #{0}']:
+            self.assertIn(text, with_['prompt'])
         self.assertIn('inputs.issue || github.event.issue.number', WORKFLOW)
+
+    def test_filing_workflows_dispatch_claude(self):
+        for name in ['maintenance', 'research-scout', 'self-improve']:
+            with self.subTest(name=name):
+                text = (WF / f'{name}.yml').read_text()
+                data = yaml.safe_load(text)
+                self.assertEqual(data['permissions']['actions'], 'write')
+                self.assertIn('gh workflow run claude.yml --repo "$GITHUB_REPOSITORY" --ref main -f issue="$ISSUE_NUMBER"', text)
+                self.assertIn('exit $status', text)
+                self.assertNotIn('auto-trigger', text)
 
 
 if __name__ == '__main__':
