@@ -49,6 +49,7 @@ HOOK_BINDINGS = [
     {"event": "PermissionRequest", "matcher": "Bash", "script": "auto-approve-safe.sh", "timeout": 5},
     {"event": "UserPromptSubmit", "matcher": "", "script": "post-compact-restore.sh", "timeout": 5},
     {"event": "UserPromptSubmit", "matcher": "", "script": "repeat-detector.py", "timeout": 5},
+    {"event": "Interrupt", "matcher": "user|session", "script": "capture-interrupt.sh", "timeout": 5},
 ]
 
 

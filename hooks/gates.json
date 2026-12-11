@@ -65,6 +65,18 @@
       "degraded_mode": "fail-open-loud"
     },
     {
+      "id": "capture-interrupt",
+      "script": "hooks/scripts/capture-interrupt.sh",
+      "class": "advisory",
+      "events": [
+        "Interrupt"
+      ],
+      "matcher": "user|session",
+      "external_deps": [],
+      "degraded_mode": "fail-open-loud",
+      "rationale": "Interrupt hooks cannot block and output is ignored; record who stopped a turn so a resuming session sees the I0.13 external trigger."
+    },
+    {
       "id": "repeat-detector",
       "script": "hooks/scripts/repeat-detector.py",
       "class": "advisory",

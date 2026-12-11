@@ -1,5 +1,5 @@
 <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
-     source-sha256: 614420884ccc34513de1a0602c4f0231adae68d261ee13ab68f961bd5ba56b29; adapter: claude -->
+     source-sha256: 5398c9df70cb216e46a33e206102a4f0ebea5360e1ae64114cc0e917b8d7ea81; adapter: claude -->
 <kernel version="9.11.0">
 
 
@@ -363,7 +363,8 @@ them only after verifying the landed diff against acceptance criteria and citing
     human flagging incoherence. When anchor-drift triggers: STOP. Do not "one more try."
     Invoke /kernel:handoff, write state + next action, then /clear before continuing.
     Self-detection is unreliable, accept external triggers (user signal, supervising agent
-    intervention, gate failure) as canonical.
+    intervention, gate failure) as canonical. The Interrupt hook (hooks/scripts/capture-interrupt.sh)
+    records user/session interrupts to _meta/.interrupts.log, surfaced at session start.
   </invariant>
 
   <invariant id="I0.14" name="worktrees-opt-in-not-default">

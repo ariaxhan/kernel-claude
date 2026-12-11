@@ -29,6 +29,7 @@ _meta/logs/
 # Ephemeral state (circuit breaker, compaction markers, test-gate verdict)
 _meta/.breakers/
 _meta/.compact-marker
+_meta/.interrupts.log*
 _meta/.cache/
 _meta/.test-status
 

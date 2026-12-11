@@ -398,7 +398,8 @@ them only after verifying the landed diff against acceptance criteria and citing
     human flagging incoherence. When anchor-drift triggers: STOP. Do not "one more try."
     Invoke {{INVOKE_PREFIX}}handoff, write state + next action, then /clear before continuing.
     Self-detection is unreliable, accept external triggers (user signal, supervising agent
-    intervention, gate failure) as canonical.
+    intervention, gate failure) as canonical. The Interrupt hook (hooks/scripts/capture-interrupt.sh)
+    records user/session interrupts to _meta/.interrupts.log, surfaced at session start.
   </invariant>
 
   <invariant id="I0.14" name="worktrees-opt-in-not-default">
