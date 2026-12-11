@@ -33,12 +33,14 @@ The 1M context window **eliminates most token scarcity constraints** at the plug
 | **Total (if all loaded)** | 36 | 5,023 | 139 | 297 | **32,650** |
 
 ### Token Math
-- **Total capacity:** 1,000,000 tokens
+- **Total capacity:** 1,000,000 tokens (2026-03-25 snapshot; superseded, see note below)
 - **Kernel-claude bundle overhead:** 32,650 tokens (3.3%)
-- **Remaining for conversation:** 967,350 tokens (96.7%)
+- **Remaining for conversation:** 967,350 tokens (96.7%) of the window. This is NOT the usable or auto-compact point.
 - **Safety margin before context rot:** ~50-100K tokens (5-10% of window)
 
-**Finding:** Token budget is effectively unlimited. The constraint is code quality and context precision, not quantity.
+> **Update 2026-12-10:** Claude Code 2.1.334 made the default auto-compact window model-dependent (reported ~367K on `auto` for some setups; ~967K was the old full-window default). Do not assume 967K is where compaction starts. Live check on 2.1.345 with Opus 5.5: `/autocompact` reports 1m (default for this model); `/context` shows `13.4k / 1m` with a 33k autocompact buffer. context-mgmt now sets the handoff point at 60% of the window `/autocompact` reports instead of a fixed token count.
+
+**Finding (2026-03-25):** Token budget is effectively unlimited. The constraint is code quality and context precision, not quantity.
 
 ---
 

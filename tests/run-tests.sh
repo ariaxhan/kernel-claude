@@ -32,7 +32,7 @@ SUITE_PATHS=(
   "security_hooks:hooks/scripts/detect-secrets hooks/scripts/auto-approve hooks/scripts/common.sh"
   "circuit_breaker:hooks/scripts/circuit-breaker hooks/scripts/detect-secrets hooks/scripts/auto-approve"
   "corpus:hooks/ tests/corpus/"
-  "hooks:hooks/hooks.json hooks/scripts/session-start hooks/scripts/common.sh .claude-plugin/"
+  "hooks:tests/test_contract_scope.py hooks/scripts/guard-contract-scope hooks/hooks.json hooks/scripts/session-start hooks/scripts/common.sh .claude-plugin/"
   "runtime_upgrade:hooks/scripts/common.sh scripts/select-runtime"
   "agentdb:orchestration/agentdb/ tests/test_agentdb_cost.py"
   "migrations:orchestration/agentdb/"
@@ -682,6 +682,10 @@ test_error_loop() {
   python3 -m unittest discover -s tests -p test_error_loop.py
 }
 
+test_contract_scope() {
+  python3 -m unittest discover -s "$PLUGIN_ROOT/tests" -p test_contract_scope.py
+}
+
 run_test_suite() {
   local suite="$1"
   echo ""
@@ -713,6 +717,7 @@ run_test_suite() {
       run_test "violation corpus: gates still refuse, and fail as declared" test_violation_corpus
       ;;
     hooks)
+      run_test "active contract scope live denial" test_contract_scope
       run_test "plugin manifests parse as JSON" test_plugin_manifests_parse
       run_test "hooks.json supports Claude and Codex loaders" test_hooks_json_cross_loader_schema
       run_test "session-start outputs KERNEL" test_session_start_outputs_kernel

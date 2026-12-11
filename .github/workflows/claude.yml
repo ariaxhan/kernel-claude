@@ -1,5 +1,11 @@
 name: Claude Agent
 on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number to implement
+        required: true
+        type: string
   issue_comment:
     types: [created]
   pull_request_review_comment:
@@ -12,16 +18,20 @@ on:
 permissions: {}
 
 concurrency:
-  group: claude-${{ github.event.issue.number || github.event.pull_request.number || github.sha }}
+  group: claude-${{ inputs.issue || github.event.issue.number || github.event.pull_request.number || github.sha }}
   # Let an active agent finish its writes; retain only the newest pending request.
   cancel-in-progress: false
 
 jobs:
   claude:
+    # Manual implementation is limited to the owner and the workflow bot; do not broaden action actor defaults.
+    # Public comments are untrusted input. Require a trusted author before granting
+    # the agent repository write access, even when the comment mentions @claude.
     if: |
-      github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') ||
-      github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude') ||
-      github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude') ||
+      (github.event_name == 'workflow_dispatch' && (github.actor == github.repository_owner || github.actor == 'github-actions[bot]')) ||
+      github.event_name == 'issue_comment' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) && contains(github.event.comment.body, '@claude') ||
+      github.event_name == 'pull_request_review_comment' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) && contains(github.event.comment.body, '@claude') ||
+      github.event_name == 'pull_request_review' && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.review.author_association) && contains(github.event.review.body, '@claude') ||
       github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'claude')
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -31,12 +41,28 @@ jobs:
       issues: write # Respond to issues and comments.
       id-token: write # Required by the action's GitHub App token exchange.
     steps:
+      - name: Validate dispatched issue
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          ISSUE_NUMBER: ${{ inputs.issue }}
+        shell: bash
+        run: |
+          if [[ ! "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
+            echo 'issue must be a positive decimal issue number' >&2
+            exit 1
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 1
       - uses: anthropics/claude-code-action@1f291e1cfe0f5fc21db2aef19af844591600ade7 # v1.0.206
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: --max-turns 40
+          # Empty on existing events so their normal tag-mode behavior is preserved.
+          prompt: >-
+            ${{ github.event_name == 'workflow_dispatch' && format('Implement issue #{0} in {1}. Read the issue and its comments using GitHub, follow repository instructions, implement the requested change, run the relevant tests, and open a pull request referencing the issue.', inputs.issue, github.repository) || '' }}
+          allowed_bots: ${{ github.event_name == 'workflow_dispatch' && 'github-actions[bot]' || '' }}
+          claude_args: >-
+            --max-turns 40
+            --append-system-prompt "When committing an issue fix directly to main, include a separate Refs #NNN line in the commit body for each issue actually resolved. Verify the diff against the issue acceptance criteria before claiming it is fixed. Never invent issue references for unrelated commits. Direct self-repair commits remain permitted. Keep the existing PR flow and its Closes references unchanged."
           use_sticky_comment: true
           include_fix_links: true

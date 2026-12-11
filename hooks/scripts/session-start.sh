@@ -275,6 +275,15 @@ if [ -f "$VAULTS/_meta/agentdb/agent.db" ]; then
     fi
   fi
 
+  # Recent external interrupts (I0.13): who stopped a turn. Written by capture-interrupt.sh.
+  if [ -s "$PROJECT_ROOT/_meta/.interrupts.log" ]; then
+    echo "## Recent Interrupts (ts|source|session)"
+    tail -n 3 "$PROJECT_ROOT/_meta/.interrupts.log" | sed 's/^/- /'
+    echo ""
+    echo "A turn was stopped externally. Treat as an I0.13 anchor-drift signal: re-read the goal before continuing."
+    echo ""
+  fi
+
   ACTIVE_CONTRACT=$("$AGENTDB" query "SELECT id, content FROM context WHERE type='contract' ORDER BY ts DESC LIMIT 1" 2>/dev/null)
   if [ -n "$ACTIVE_CONTRACT" ]; then
     echo "## Active Contract"

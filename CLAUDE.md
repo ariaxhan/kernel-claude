@@ -1,5 +1,5 @@
 <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
-     source-sha256: b4db6f7a13cc8fb48033ba68b9ebf9ceb183f1c8c442a41e3a18174f3de93e8e; adapter: claude -->
+     source-sha256: 5398c9df70cb216e46a33e206102a4f0ebea5360e1ae64114cc0e917b8d7ea81; adapter: claude -->
 <kernel version="9.11.0">
 
 
@@ -136,8 +136,9 @@ Non-local profiles (github, github-oss, github-production) get additive GitHub f
 - Session summaries post to the Agent Logs discussion category.
 Library: hooks/scripts/github-integration.sh. All functions profile-gated, fire-and-forget.
 <rule>AgentDB first. GitHub after. Never block on GitHub API failures.</rule>
-<rule>Nothing auto-closes an issue. A merged PR's Closes reference does it, after a human
-reviewed the claim.</rule>
+<rule>A merged PR's Closes reference closes its issue after a human reviewed the claim.
+Direct-to-main Refs references do not close issues themselves; retrospectives may close
+them only after verifying the landed diff against acceptance criteria and citing the commit.</rule>
 </github_layer>
 
 <!-- ============================================ -->
@@ -148,6 +149,11 @@ reviewed the claim.</rule>
   <rule>No AI attribution. Never: Co-Authored-By, Generated with Claude Code, or tool signatures.</rule>
   <rule>Tier 2+: feature branch. Format: {type}/{name} (feature/auth, fix/timeout).</rule>
   <rule>Atomic commits. One logical change per commit. Imperative mood: "feat: add rate limiting".</rule>
+  <rule>When automation commits an issue fix directly to main, include a separate `Refs #NNN`
+    line in the commit body for each issue actually resolved. Verify the diff against the issue;
+    do not invent references for unrelated commits. Direct self-repair commits remain permitted.
+    Keep the PR flow and its Closes references unchanged. Refs records evidence for verified
+    retrospective closure; it does not itself close the issue.</rule>
   <rule>Commit every working state. Push before session end or handoff.</rule>
   <rule>Never commit broken code to main. Never auto-resolve merge conflicts silently.</rule>
   <rule>Stash before risky ops. Tag milestones.</rule>
@@ -357,7 +363,8 @@ reviewed the claim.</rule>
     human flagging incoherence. When anchor-drift triggers: STOP. Do not "one more try."
     Invoke /kernel:handoff, write state + next action, then /clear before continuing.
     Self-detection is unreliable, accept external triggers (user signal, supervising agent
-    intervention, gate failure) as canonical.
+    intervention, gate failure) as canonical. The Interrupt hook (hooks/scripts/capture-interrupt.sh)
+    records user/session interrupts to _meta/.interrupts.log, surfaced at session start.
   </invariant>
 
   <invariant id="I0.14" name="worktrees-opt-in-not-default">

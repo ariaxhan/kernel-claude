@@ -16,6 +16,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: write
   id-token: write
 
 jobs:
@@ -26,6 +27,10 @@ jobs:
         with:
           fetch-depth: 1
           ref: ${{ github.sha }}
+      - name: Record run start
+        id: started
+        shell: bash
+        run: echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - uses: anthropics/claude-code-action/base-action@1f291e1cfe0f5fc21db2aef19af844591600ade7 # v1.0.206
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,10 +67,28 @@ jobs:
             4. CREATE issues for actionable findings (max 3):
                - Use the Feature or Task template format
                - Include: what to change, which files, why it matters
-               - Label: 'research', 'claude' (auto-triggers implementation)
+               - Label: 'research', 'claude' (dispatched to claude.yml by a workflow step after this run)
                - Be specific — these become work orders
 
             5. If nothing actionable found, create no issues. Don't create noise.
 
             PHILOSOPHY: We're building the best Claude Code plugin.
             Every improvement should make KERNEL more autonomous and more correct.
+      - name: Dispatch claude.yml for issues filed by this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_STARTED: ${{ steps.started.outputs.at }}
+        shell: bash
+        run: |
+          # Issues created with GITHUB_TOKEN do not fire claude.yml, so dispatch it explicitly.
+          # Dispatch failure fails the run; it never re-creates an issue.
+          status=0
+          for ISSUE_NUMBER in $(gh issue list --repo "$GITHUB_REPOSITORY" --label claude --state open --limit 20 --json number,createdAt --jq ".[] | select(.createdAt >= \"$RUN_STARTED\") | .number"); do
+            if gh workflow run claude.yml --repo "$GITHUB_REPOSITORY" --ref main -f issue="$ISSUE_NUMBER"; then
+              echo "Dispatched claude.yml for issue #$ISSUE_NUMBER"
+            else
+              echo "::error::Failed to dispatch claude.yml for issue #$ISSUE_NUMBER"
+              status=1
+            fi
+          done
+          exit $status
