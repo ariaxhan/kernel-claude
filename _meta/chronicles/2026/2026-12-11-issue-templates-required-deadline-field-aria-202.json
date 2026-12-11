@@ -1,0 +1,25 @@
+{
+  "schema": "chronicle/v1",
+  "date": "2026-12-11",
+  "tier": 2,
+  "title": "Issue templates: required Deadline field (Aria 2026-12-11: deadlines required on every issue; a bit earlier than the real due date; urgent = minutes)",
+  "authority": "",
+  "attempted": [
+    "Issue templates: required Deadline field (Aria 2026-12-11: deadlines required on every issue; a bit earlier than the real due date; urgent = minutes)"
+  ],
+  "changed": [
+    ".github/ISSUE_TEMPLATE/bug.yml",
+    ".github/ISSUE_TEMPLATE/feature.yml",
+    ".github/ISSUE_TEMPLATE/task.yml"
+  ],
+  "verified": [
+    "commit 034b9ba pushed to git@github.com:ariaxhan/kernel-claude.git main"
+  ],
+  "failed": [],
+  "decisions": [],
+  "open": [],
+  "work_ids": [
+    "https://github.com/ariaxhan/kernel-claude/commit/034b9ba082adb6fb9bece2b3d2dae651b173ee92"
+  ],
+  "artifacts": []
+}
