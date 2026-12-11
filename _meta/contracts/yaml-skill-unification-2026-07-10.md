@@ -1,6 +1,7 @@
 ---
 type: note
-status: active
+status: superseded
+superseded_note: commands-layer removal done; JSON won over YAML as canonical manifest format (see CLAUDE.md manifest_runtime)
 created: 2026-07-10
 ---
 
