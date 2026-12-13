@@ -1,5 +1,5 @@
 <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
-     source-sha256: 5398c9df70cb216e46a33e206102a4f0ebea5360e1ae64114cc0e917b8d7ea81; adapter: claude -->
+     source-sha256: 8cd16cad04d0850afc2bbbcaa72c6e27eb1226563ab710d2c1c8c5c79714d4ac; adapter: claude -->
 <kernel version="9.11.0">
 
 
@@ -248,7 +248,7 @@ them only after verifying the landed diff against acceptance criteria and citing
     kernel.handoff/v1 · kernel.checkpoint/v1 · kernel.retrospective-result/v1 ·
     kernel.context-receipt/v1. CLI: orchestration/manifest/kernel-manifest
     (validate | latest | divergence | preflight | compile | resume | activate | deactivate).
-    Context policies: sealed (forbidden globs hook-blocked) | bounded (extra loads
+    Context policies: sealed (forbidden globs agent-honored) | bounded (extra loads
     ledgered) | advisory. Not hook-enforced: the guard-context hook was removed in 9.10.0
     (b399d44), so sealed/bounded are honored by the agent and checked by kernel-manifest.
     Grounding: EXP-L21 — load-bearing context is flat (~50-70k/decision); resumes

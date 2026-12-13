@@ -41,7 +41,7 @@ body:
       description: Where do you think the bug lives?
       placeholder: |
         - skills/build/SKILL.md
-        - hooks/scripts/guard-bash.sh
+        - hooks/scripts/guard-contract-scope.sh
 
   - type: input
     id: deadline

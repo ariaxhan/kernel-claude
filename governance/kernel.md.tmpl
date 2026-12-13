@@ -283,7 +283,7 @@ them only after verifying the landed diff against acceptance criteria and citing
     kernel.handoff/v1 · kernel.checkpoint/v1 · kernel.retrospective-result/v1 ·
     kernel.context-receipt/v1. CLI: orchestration/manifest/kernel-manifest
     (validate | latest | divergence | preflight | compile | resume | activate | deactivate).
-    Context policies: sealed (forbidden globs hook-blocked) | bounded (extra loads
+    Context policies: sealed (forbidden globs agent-honored) | bounded (extra loads
     ledgered) | advisory. Not hook-enforced: the guard-context hook was removed in 9.10.0
     (b399d44), so sealed/bounded are honored by the agent and checked by kernel-manifest.
     Grounding: EXP-L21 — load-bearing context is flat (~50-70k/decision); resumes
