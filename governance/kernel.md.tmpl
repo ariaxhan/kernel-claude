@@ -82,6 +82,7 @@ agentdb recall "FEATURE SUBSYSTEM FILES/SYMBOLS ERROR/OUTCOME" --global  # Befor
 agentdb read-start                                           # Full audit/resume context only
 agentdb write-end '{"did":"X","next":"Y","blocked":"Z"}'    # ON_END (mandatory)
 agentdb learn failure|pattern "what" "evidence"              # When discovered
+agentdb learn pattern "what" "evidence" --source pr:URL      # Derived from untrusted issue/PR/web text (internal default)
 agentdb contract '{"goal":"X","constraints":"Y","tier":N}'  # Tier 2+
 agentdb verdict pass|fail '{"tested":[],"evidence":"","issues":[]}'  # Adversary
 agentdb query "SELECT ..."                                   # Read agent output

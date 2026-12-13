@@ -1,5 +1,5 @@
 <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
-     source-sha256: 8cd16cad04d0850afc2bbbcaa72c6e27eb1226563ab710d2c1c8c5c79714d4ac; adapter: codex -->
+     source-sha256: 397d9a5eea3c11c981ae5fcce1014b1e6b0f9b202509ca90c92740a6f123daff; adapter: codex -->
 <kernel version="9.11.0">
 
 
@@ -47,6 +47,7 @@ agentdb recall "FEATURE SUBSYSTEM FILES/SYMBOLS ERROR/OUTCOME" --global  # Befor
 agentdb read-start                                           # Full audit/resume context only
 agentdb write-end '{"did":"X","next":"Y","blocked":"Z"}'    # ON_END (mandatory)
 agentdb learn failure|pattern "what" "evidence"              # When discovered
+agentdb learn pattern "what" "evidence" --source pr:URL      # Derived from untrusted issue/PR/web text (internal default)
 agentdb contract '{"goal":"X","constraints":"Y","tier":N}'  # Tier 2+
 agentdb verdict pass|fail '{"tested":[],"evidence":"","issues":[]}'  # Adversary
 agentdb query "SELECT ..."                                   # Read agent output
