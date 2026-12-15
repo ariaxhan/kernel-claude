@@ -1227,6 +1227,8 @@ cmd_export_json() {
   local out_file="${1:-$DB_DIR/agent.db.json}"
   local tdir; tdir=$(mktemp -d)
   local acc="$tdir/.acc.json"
+  # A killed export (hook timeout) leaked ~500MB of .acc.json per run into $TMPDIR (18 dirs, 15GB, 2026-12-14).
+  trap "rm -rf '$tdir'" EXIT INT TERM
 
   # Migration names only (sorted, no applied_at timestamps → deterministic).
   local migs_json
