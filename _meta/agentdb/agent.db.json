@@ -1863,6 +1863,38 @@
         "id": "CP-20261205135115-79424-26864",
         "ts": "2026-12-05T21:51:15.045Z",
         "type": "checkpoint"
+      },
+      {
+        "agent": "orchestrator",
+        "content": "{\"did\": \"fix: health-check drift (#289) and stop citing removed safety hooks (#290)\\n\\n- CLAUDE.md/AGENTS.md parse as strict XML (placeholders de-tagged); ship + simplify registered\\n- agents/dreamer.md uses tools:\\n- migration 014_memory_events_and_softdelete renumbered to 019 (marker renamed, not dropped)\\n- guard-context, session-end, pre-compact-commit, verdict-gate (removed in b399d44) no longer cited as enforcement\\n\\nRefs #289 Refs #290\", \"learned\": []}",
+        "contract_id": null,
+        "id": "CP-20261210005747-7005-25145",
+        "ts": "2026-12-10T08:57:47.886Z",
+        "type": "checkpoint"
+      },
+      {
+        "agent": "orchestrator",
+        "content": "{\"did\": \"feat(retrospective): phase 0 step 0 checks claude.yml actually runs for bot-filed issues\\n\\nRefs #285\", \"learned\": []}",
+        "contract_id": null,
+        "id": "CP-20261210005958-54434-5075",
+        "ts": "2026-12-10T08:59:58.717Z",
+        "type": "checkpoint"
+      },
+      {
+        "agent": "orchestrator",
+        "content": "{\"did\": \"fix: preserve routing state on bare continuations (PR #270)\\n\\nCherry-picked a166a1c; resolved ALL_SUITES conflict with error_loop suite.\\n\\nRefs #269 Refs #270\", \"learned\": []}",
+        "contract_id": null,
+        "id": "CP-20261210010205-80814-21063",
+        "ts": "2026-12-10T09:02:05.034Z",
+        "type": "checkpoint"
+      },
+      {
+        "agent": "orchestrator",
+        "content": "{\"did\": \"Issue templates: required Deadline field (Aria 2026-12-11: deadlines required on every issue; a bit earlier than the real due date; urgent = minutes)\", \"learned\": []}",
+        "contract_id": null,
+        "id": "CP-20261211140848-24462-22609",
+        "ts": "2026-12-11T22:08:48.364Z",
+        "type": "checkpoint"
       }
     ],
     "context_sessions": [
@@ -26584,6 +26616,166 @@
         "metadata": "{\"exit_code\":0}",
         "session_id": "sess-20261209152752-23908",
         "ts": "2026-12-09T23:27:53.913Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 75,
+        "event": "auto-approve-safe",
+        "id": 2356,
+        "metadata": "{\"exit_code\":0}",
+        "session_id": "",
+        "ts": "2026-12-10T08:56:42.805Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 79,
+        "event": "auto-approve-safe",
+        "id": 2357,
+        "metadata": "{\"exit_code\":0}",
+        "session_id": "",
+        "ts": "2026-12-10T08:56:43.214Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 35,
+        "event": "auto-approve-safe",
+        "id": 2358,
+        "metadata": "{\"exit_code\":1,\"failures\":1}",
+        "session_id": "",
+        "ts": "2026-12-10T08:56:43.478Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 77,
+        "event": "auto-approve-safe",
+        "id": 2359,
+        "metadata": "{\"exit_code\":0}",
+        "session_id": "",
+        "ts": "2026-12-10T08:56:47.089Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 72,
+        "event": "auto-approve-safe",
+        "id": 2360,
+        "metadata": "{\"exit_code\":0}",
+        "session_id": "",
+        "ts": "2026-12-10T08:56:47.475Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 29,
+        "event": "auto-approve-safe",
+        "id": 2361,
+        "metadata": "{\"exit_code\":1,\"failures\":1}",
+        "session_id": "",
+        "ts": "2026-12-10T08:56:47.714Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 119,
+        "event": "auto-approve-safe",
+        "id": 2362,
+        "metadata": "{\"exit_code\":0}",
+        "session_id": "",
+        "ts": "2026-12-10T08:59:08.649Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 79,
+        "event": "auto-approve-safe",
+        "id": 2363,
+        "metadata": "{\"exit_code\":0}",
+        "session_id": "",
+        "ts": "2026-12-10T08:59:09.073Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 36,
+        "event": "auto-approve-safe",
+        "id": 2364,
+        "metadata": "{\"exit_code\":1,\"failures\":1}",
+        "session_id": "",
+        "ts": "2026-12-10T08:59:09.333Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 82,
+        "event": "auto-approve-safe",
+        "id": 2365,
+        "metadata": "{\"exit_code\":0}",
+        "session_id": "",
+        "ts": "2026-12-10T09:00:59.266Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 86,
+        "event": "auto-approve-safe",
+        "id": 2366,
+        "metadata": "{\"exit_code\":0}",
+        "session_id": "",
+        "ts": "2026-12-10T09:00:59.733Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 46,
+        "event": "auto-approve-safe",
+        "id": 2367,
+        "metadata": "{\"exit_code\":1,\"failures\":1}",
+        "session_id": "",
+        "ts": "2026-12-10T09:01:00.051Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 254,
+        "event": "post-compact-restore",
+        "id": 2368,
+        "metadata": "{\"exit_code\":0}",
+        "session_id": "sess-20261210080001-35432",
+        "ts": "2026-12-10T16:00:05.327Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 416,
+        "event": "post-compact-restore",
+        "id": 2369,
+        "metadata": "{\"exit_code\":0}",
+        "session_id": "sess-20261210231521-18383",
+        "ts": "2026-12-11T07:15:26.313Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 358,
+        "event": "post-compact-restore",
+        "id": 2370,
+        "metadata": "{\"exit_code\":0}",
+        "session_id": "sess-20261211035346-4466",
+        "ts": "2026-12-11T11:53:50.182Z"
+      },
+      {
+        "agent": "",
+        "category": "hook",
+        "duration_ms": 404,
+        "event": "post-compact-restore",
+        "id": 2371,
+        "metadata": "{\"exit_code\":0}",
+        "session_id": "sess-20261211080002-74688",
+        "ts": "2026-12-11T16:00:06.588Z"
       }
     ],
     "execution_traces": [],
@@ -28074,6 +28266,23 @@
         "load_count": 0,
         "sensitivity": "low",
         "ts": "2026-12-09T23:29:01.137Z",
+        "type": "gotcha",
+        "visibility": "agent"
+      },
+      {
+        "archived_at": null,
+        "archived_reason": null,
+        "check_cmd": null,
+        "check_cwd": null,
+        "domain": "kernel-claude",
+        "evidence": "lane_boundary._fresh_base starts primary lanes from fresh origin main when canonical is behind (nexus-office 162ddab, kernel-claude#293)",
+        "hit_count": 0,
+        "id": "LRN-20261210034856-83055-735",
+        "insight": "A lane whose canonical checkout is behind origin (dirty owner files block ff) got stale canonical HEAD as base; its edit conflicted with main at publication on every retry",
+        "last_hit": null,
+        "load_count": 0,
+        "sensitivity": "low",
+        "ts": "2026-12-10T11:48:56.688Z",
         "type": "gotcha",
         "visibility": "agent"
       }
@@ -65353,6 +65562,21 @@
         "source_row_id": null,
         "subject_id": "learn_e4762f4a75f4",
         "ts": "2026-12-10T05:03:44.054Z"
+      },
+      {
+        "actor": null,
+        "event_id": "kernel-claude--20261210114856-83055-2703823590",
+        "import_batch_id": null,
+        "inference_method": null,
+        "kind": "created",
+        "object_id": null,
+        "payload": "{\"type\":\"gotcha\",\"domain\":\"kernel-claude\"}",
+        "reason": "learn: new insight recorded",
+        "schema_version": 1,
+        "source_db": null,
+        "source_row_id": null,
+        "subject_id": "LRN-20261210034856-83055-735",
+        "ts": "2026-12-10T11:48:56.753Z"
       }
     ],
     "nodes": [
