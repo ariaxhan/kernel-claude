@@ -78,5 +78,29 @@ class ContinuationRoutingTests(unittest.TestCase):
         return build_classification("", domain_hint="writing", safety_hint="protected")["verification"]
 
 
+class NoAmbientGateTests(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    @staticmethod
+    def _frontmatter_gated(path):
+        text = path.read_text()
+        head = text.split("---", 2)[1] if text.startswith("---") else ""
+        return any(l.strip() == "disable-model-invocation: true" for l in head.splitlines())
+
+    def test_no_ambient_skills_carry_disable_model_invocation(self):
+        import re
+        tmpl = (self.ROOT / "governance" / "kernel.md.tmpl").read_text()
+        tagged = re.findall(r'<skill id="([^"]+)"[^>]*no-ambient="true"', tmpl)
+        self.assertTrue(tagged)
+        for name in tagged:
+            with self.subTest(skill=name):
+                self.assertTrue(self._frontmatter_gated(self.ROOT / "skills" / name / "SKILL.md"))
+
+    def test_never_suggest_matches_frontmatter(self):
+        from skill_signals import NEVER_SUGGEST
+        gated = {p.parent.name for p in (self.ROOT / "skills").glob("*/SKILL.md") if self._frontmatter_gated(p)}
+        self.assertEqual(set(NEVER_SUGGEST), gated)
+
+
 if __name__ == "__main__":
     unittest.main()
