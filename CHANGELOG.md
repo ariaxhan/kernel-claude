@@ -2,6 +2,19 @@
 
 All notable changes to KERNEL are documented in this file.
 
+## [Unreleased]
+
+Version stays pinned at 9.11.0 (plugin.json, marketplace.json, CLAUDE.md); work since 2026-09-12 is
+unreleased on main, not drift. Highlights: bot-filed issue dispatch via `workflow_dispatch`
+(#283, #285, #294, #295), contract-scope enforcement (#292), trusted-author restriction (#293),
+agentdb `learnings.source` provenance (#300), ship no-ambient contract (#301).
+
+### Fixed
+
+- `scripts/claude-loop-check.py` accepts `workflow_dispatch` runs, not only `issues` events.
+- knowledge-graph docs name `hooks/scripts/graphify-postcommit`; dropped the nonexistent
+  `knowledge-graph.sh install` and `KERNEL_GRAPH_ON` gate.
+
 ## [9.11.0] - 2026-09-12
 
 ### Added

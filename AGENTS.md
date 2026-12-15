@@ -1,5 +1,5 @@
 <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
-     source-sha256: 397d9a5eea3c11c981ae5fcce1014b1e6b0f9b202509ca90c92740a6f123daff; adapter: codex -->
+     source-sha256: 45158e4a299aad001735fdb1e90c484ca21a5121625bbec8af81aeef3fed8005; adapter: codex -->
 <kernel version="9.11.0">
 
 
@@ -284,7 +284,7 @@ them only after verifying the landed diff against acceptance criteria and citing
   <skill id="architecture" triggers="system design, structure, modules">Modular design, interface stability, dependency management, coupling analysis.</skill>
   <skill id="orchestration" triggers="multi-agent, parallel, tier 2+">Multi-agent coordination. AgentDB contracts, 4 fault tolerance layers, context transfer.</skill>
   <skill id="context-mgmt" triggers="compaction, handoff, memory, tokens">Context engineering. Progressive disclosure, AgentDB offloading, compaction strategies. Use native /context for usage check.</skill>
-  <skill id="knowledge-graph" triggers="knowledge graph, graphify, code graph, god nodes, orientation cost, token bill, map codebase, what connects, callers of, blast radius">Deterministic code knowledge graph (graphify, tree-sitter, local+free) to cut orientation-token cost. Build/refresh/query, god-nodes, blast-radius; opt-in post-commit freshness (KERNEL_GRAPH_ON). Navigation not reasoning; savings scale with repo size×tangle, not a fixed multiplier.</skill>
+  <skill id="knowledge-graph" triggers="knowledge graph, graphify, code graph, god nodes, orientation cost, token bill, map codebase, what connects, callers of, blast radius">Deterministic code knowledge graph (graphify, tree-sitter, local+free) to cut orientation-token cost. Build/refresh/query, god-nodes, blast-radius; post-commit freshness (hooks/scripts/graphify-postcommit). Navigation not reasoning; savings scale with repo size×tangle, not a fixed multiplier.</skill>
 
   <skill id="frontend" triggers="UI, frontend, styling, visual">Context-led interface design. Derive art direction from product, audience, brand, content, and the existing design system; mood variants are optional lenses.</skill>
   <skill id="marketing-site" triggers="marketing site, landing page, company website, client website, conversion, positioning, CTA">Honest marketing-site strategy: audience, offer, proof, objections, action, privacy, art direction, and client handoff.</skill>
