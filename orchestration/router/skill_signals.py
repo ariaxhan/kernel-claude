@@ -122,7 +122,7 @@ SKILL_SIGNALS: dict[str, list[tuple[str, int, str]]] = {
     ],
 
     "experiment": [
-        # disable-model-invocation is NOT set on experiment; still narrow it
+        # disable-model-invocation: true on experiment; signals kept narrow
         # to hypothesis-testing-about-rules language so it doesn't fire on
         # generic "test this" prompts (that's debug/build's job).
         (r"\btreat (this |the )?rule as a hypothesis\b", 3, "asks to treat a development rule as testable"),
@@ -278,7 +278,8 @@ SKILL_SIGNALS: dict[str, list[tuple[str, int, str]]] = {
     ],
 
     "ship": [
-        # vs app-dev (see app-dev comment). ship is the git/PR release-gate
+        # disable-model-invocation: true (writes_remote). Never auto-suggested;
+        # signals kept for completeness. vs app-dev (see app-dev comment). ship is the git/PR release-gate
         # sequence (validate -> review -> push -> tag) for any repo, not
         # specifically mobile.
         (r"\b(push to main|ready to merge|release-?gate)\b", 3, "asks to run the release-gate sequence"),
@@ -360,6 +361,7 @@ NEVER_SUGGEST = frozenset({
     "governance-sync",
     "init",
     "landing-page",
+    "ship",
 })
 
 
@@ -396,7 +398,6 @@ CANONICAL_PROBES: dict[str, str] = {
     "quality": "run the big 5 check for input validation and edge cases",
     "retrospective": "look across recent sessions and find the recurring patterns",
     "review": "review this PR and tell me if it is mergeable",
-    "ship": "push to main and tag the release",
     "simplify": "lower the cyclomatic complexity, this file is spaghetti",
     "tearitapart": "tear apart this plan before I start implementing it",
 }

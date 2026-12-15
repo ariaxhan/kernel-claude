@@ -2,7 +2,8 @@
 """Retrospective phase 0, step 0: did the implementation loop actually run?
 
 Finds the most recent bot-filed issue carrying the `claude` label and checks
-that claude.yml has an `issues`-event run, not skipped, started within WINDOW
+that claude.yml has a run (native `issues` event or explicit `workflow_dispatch` from the filing
+workflow, kernel-claude#295), not skipped, started within WINDOW
 seconds of that issue's creation. A later run caused by a human relabel does
 not count: that is the gap kernel-claude#283 describes.
 
@@ -35,7 +36,7 @@ def main():
             r = ["-R", a.repo] if a.repo else []
             issues = gh("issue", "list", *r, "--state", "all", "--label", "claude", "-L", "50",
                         "--json", "number,author,createdAt")
-            runs = gh("run", "list", *r, "--workflow", "claude.yml", "--event", "issues", "-L", "100",
+            runs = gh("run", "list", *r, "--workflow", "claude.yml", "-L", "100",
                       "--json", "conclusion,createdAt,databaseId")
     except (subprocess.CalledProcessError, OSError, KeyError, ValueError) as e:
         print(f"CANNOT CHECK: {e}")
@@ -54,7 +55,7 @@ def main():
         return 0
     why = "skipped" if hits else "missing"
     print(f"DEAD: issue #{last['number']} filed {last['createdAt']} by {last['author']['login']}: "
-          f"claude.yml issues-event run {why} within {WINDOW}s. The implementation loop is not running.")
+          f"claude.yml run (issues or workflow_dispatch) {why} within {WINDOW}s. The implementation loop is not running.")
     return 1
 
 if __name__ == "__main__":

@@ -85,17 +85,18 @@ Skills are namespaced per host: Claude Code invokes `/kernel:<name>`, Codex invo
 
 ### Hooks (`hooks.json`, scripts in `hooks/scripts/`)
 
-Bound to SessionStart, PreToolUse, PermissionRequest, PostToolUse, UserPromptSubmit, Stop,
-PreCompact, SessionEnd.
+Bound to SessionStart, PreToolUse, PermissionRequest, UserPromptSubmit, Interrupt. The
+authoritative registry is `hooks/gates.json`.
 
-- `guard-bash.sh` classifies bash commands by reversibility and blocks the destructive ones.
-- `detect-secrets.sh` blocks writes that would commit a credential; `guard-config.sh` restricts
-  edits to agent-configuration paths.
-- `guard-context.sh` enforces the active manifest's context policy (sealed, bounded, advisory).
-- `session-start.sh` delivers the ambient methodology and the AgentDB recall banner; `session-end.sh`
-  writes the session record; `pre-compact-commit.sh` checkpoints before compaction.
-- `test-gate.sh` and `verdict-gate.sh` hold work at the declared quality gate; `circuit-breaker.sh`
-  stops a session looping on the same failure.
+- `auto-approve-safe.sh` auto-approves demonstrably safe Bash permission requests; it abstains
+  when it cannot evaluate.
+- `detect-secrets.sh` blocks writes that would commit a credential.
+- `guard-contract-scope.sh` holds Write, Edit and Bash to the active contract's scope.
+- `session-start.sh` delivers the ambient methodology and the AgentDB recall banner.
+- `post-compact-restore.sh` and `repeat-detector.py` add context on UserPromptSubmit;
+  `capture-interrupt.sh` records who stopped a turn.
+- Library scripts (`circuit-breaker.sh`, `common.sh`, `github-integration.sh`,
+  `guard-contract-scope.py`) are sourced by the hooks and never bound to an event.
 
 ### Memory (`agentdb`, `orchestration/agentdb/agentdb`)
 

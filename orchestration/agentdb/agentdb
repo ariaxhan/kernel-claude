@@ -153,6 +153,29 @@ _ensure_check_cols() {
   return 0
 }
 
+# Migration 020: learnings.source provenance column (nullable, additive). PRAGMA-gated.
+_ensure_source_col() {
+  local db="${1:-$DB}"
+  [ -f "$db" ] || return 0
+  local has
+  has=$(sqlite3 "$db" "SELECT 1 FROM pragma_table_info('learnings') WHERE name='source' LIMIT 1;" 2>/dev/null || echo "")
+  if [ -z "$has" ]; then
+    sqlite3 "$db" "ALTER TABLE learnings ADD COLUMN source TEXT;" 2>/dev/null || true
+  fi
+  return 0
+}
+
+# Shared SQL: provenance suffix, shown only for non-internal sources. Echoes "''" when
+# the db has no source column yet (global brain mid-migration), so recall is unchanged.
+_source_sql() {
+  local db="$1" prefix="${2:-}"
+  if sqlite3 "$db" "SELECT 1 FROM pragma_table_info('learnings') WHERE name='source' LIMIT 1;" 2>/dev/null | grep -q 1; then
+    echo "CASE WHEN ${prefix}source IS NOT NULL AND ${prefix}source != '' AND ${prefix}source != 'internal' THEN '  [source: ' || ${prefix}source || ']' ELSE '' END"
+  else
+    echo "''"
+  fi
+}
+
 # Migration 017: recall alias table, delegated to code (idempotent, self-heals
 # any DB that predates the migration). Curated query-side term -> corpus-side
 # alias mappings; inert until rows exist. See migrations/017_recall_aliases.sql.
@@ -360,6 +383,13 @@ cmd_preflight() {
       repairs=$((repairs + 1))
     fi
   done
+
+  # Check 3a: learnings.source provenance column (migration 020)
+  if [ -z "$(db_exec "SELECT 1 FROM pragma_table_info('learnings') WHERE name='source' LIMIT 1;" 2>/dev/null || echo "")" ]; then
+    echo "preflight:missing_column — learnings.source not found, adding"
+    _ensure_source_col
+    repairs=$((repairs + 1))
+  fi
 
   # Check 3b: errors schema has domain column (migration 008, delegated here —
   # SQLite has no ADD COLUMN IF NOT EXISTS, so we PRAGMA-gate the add).
@@ -676,7 +706,7 @@ cmd_learn() {
   # Usage: agentdb learn <type> <insight> [evidence] [domain]
   #        agentdb learn <type> <insight> [evidence] [domain] --visibility <agent|human_only|operational> --sensitivity <low|medium|high>
   #        agentdb learn <type> <insight> --check '<cmd exiting 0 while the lesson holds>'
-  local type="" insight="" evidence="" domain="" visibility="agent" sensitivity="low" check=""
+  local type="" insight="" evidence="" domain="" visibility="agent" sensitivity="low" check="" source="internal"
   local positional=()
 
   # Parse mixed positional + flag arguments
@@ -685,6 +715,7 @@ cmd_learn() {
       --check) check="${2:-}"; shift 2 ;;
       --visibility) visibility="${2:-agent}"; shift 2 ;;
       --sensitivity) sensitivity="${2:-low}"; shift 2 ;;
+      --source) source="${2:-internal}"; shift 2 ;;
       --domain) domain="${2:-}"; shift 2 ;;
       --evidence) evidence="${2:-}"; shift 2 ;;
       -*) shift ;;  # skip unknown flags
@@ -704,11 +735,13 @@ cmd_learn() {
   fi
 
   [ -z "$type" ] || [ -z "$insight" ] && {
-    echo "Usage: agentdb learn <type> <insight> [evidence] [domain] [--visibility agent|human_only|operational] [--sensitivity low|medium|high]"
+    echo "Usage: agentdb learn <type> <insight> [evidence] [domain] [--visibility agent|human_only|operational] [--sensitivity low|medium|high] [--source internal|issue:URL|pr:URL|web:URL]"
     exit 1
   }
   [ ! -f "$DB" ] && cmd_init >/dev/null
   _ensure_check_cols
+  _ensure_source_col
+  [ -z "$source" ] && source="internal"
   local check_set=""
   [ -n "$check" ] && check_set=", check_cmd='$(sql_escape "$check")', check_cwd='$(sql_escape "$PWD")'"
 
@@ -744,8 +777,8 @@ cmd_learn() {
   fi
 
   local id="LRN-$(date +%Y%m%d%H%M%S)-$$-$RANDOM"
-  db_exec "INSERT INTO learnings (id, type, insight, evidence, domain, visibility, sensitivity)
-    VALUES ('$id', '$safe_type', '$safe_insight', '$safe_evidence', '$safe_domain', '$safe_visibility', '$safe_sensitivity');"
+  db_exec "INSERT INTO learnings (id, type, insight, evidence, domain, visibility, sensitivity, source)
+    VALUES ('$id', '$safe_type', '$safe_insight', '$safe_evidence', '$safe_domain', '$safe_visibility', '$safe_sensitivity', '$(sql_escape "$source")');"
   [ -n "$check_set" ] && db_exec "UPDATE learnings SET ${check_set#, } WHERE id='$id';"
   # Observation: a new insight was recorded (origin event for this learning).
   emit_memory_event created "$id" "learn: new insight recorded" \
@@ -1930,6 +1963,9 @@ _recall_emit() {
     arch_fts="$arch_fts AND l.hit_count < 5"
     arch_like="$arch_like AND hit_count < 5"
   fi
+  local src_fts src_like
+  src_fts=$(_source_sql "$db" "l.")
+  src_like=$(_source_sql "$db")
   local has_fts
   has_fts=$(sqlite3 "$db" "SELECT 1 FROM sqlite_master WHERE type='table' AND name='learnings_fts' LIMIT 1;" 2>/dev/null || echo "")
   if [ -n "$has_fts" ]; then
@@ -1944,7 +1980,7 @@ _recall_emit() {
       SELECT lower(substr(l.insight,1,200)) || '@@US@@' ||
              replace('- [' || l.type || '] ' || l.insight || '$tag' ||
              CASE WHEN l.evidence IS NOT NULL AND l.evidence != ''
-                  THEN '  ↳ ' || substr(l.evidence,1,${AGENTDB_EVIDENCE_CHARS:-320}) ELSE '' END,
+                  THEN '  ↳ ' || substr(l.evidence,1,${AGENTDB_EVIDENCE_CHARS:-320}) ELSE '' END || $src_fts,
              '@@US@@', '@@us@@')
              || '@@US@@' || l.id || '@@US@@' || '$origin'
              || '@@US@@' || replace(replace(replace(
@@ -1971,7 +2007,7 @@ _recall_emit() {
       SELECT lower(substr(insight,1,200)) || '@@US@@' ||
              replace('- [' || type || '] ' || insight || '$tag' ||
              CASE WHEN evidence IS NOT NULL AND evidence != ''
-                  THEN '  ↳ ' || substr(evidence,1,${AGENTDB_EVIDENCE_CHARS:-320}) ELSE '' END,
+                  THEN '  ↳ ' || substr(evidence,1,${AGENTDB_EVIDENCE_CHARS:-320}) ELSE '' END || $src_like,
              '@@US@@', '@@us@@')
              || '@@US@@' || id || '@@US@@' || '$origin'
               || CASE WHEN $exploration = 1 THEN '@@US@@' || replace(replace(replace(
@@ -2034,7 +2070,7 @@ _emit_rows_by_ids() {
     SELECT lower(substr(insight,1,200)) || '@@US@@' ||
            replace('- [' || type || '] ' || insight || '$tag' ||
            CASE WHEN evidence IS NOT NULL AND evidence != ''
-                THEN '  ↳ ' || substr(evidence,1,${AGENTDB_EVIDENCE_CHARS:-320}) ELSE '' END,
+                THEN '  ↳ ' || substr(evidence,1,${AGENTDB_EVIDENCE_CHARS:-320}) ELSE '' END || $(_source_sql "$db"),
            '@@US@@', '@@us@@')
            || '@@US@@' || id || '@@US@@' || '$origin'
     FROM learnings

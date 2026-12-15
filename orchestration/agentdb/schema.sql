@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS learnings (
   last_hit TEXT,
   visibility TEXT DEFAULT 'agent',     -- agent | human_only | operational
   sensitivity TEXT DEFAULT 'low',      -- low | medium | high
+  source TEXT,                         -- provenance: internal | issue:URL | pr:URL | web:URL (NULL = legacy)
   archived_at TEXT,                    -- migration 014: derived cache of latest archived event (NULL = live)
   archived_reason TEXT,                -- migration 014: reason from that archived event
   embedding BLOB,                      -- migration 015: little-endian float32 sentence vector (NULL until embed-sync)

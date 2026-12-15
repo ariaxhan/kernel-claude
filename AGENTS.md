@@ -1,5 +1,5 @@
 <!-- GENERATED FILE. Edit governance/kernel.md.tmpl, then run scripts/generate-governance.py.
-     source-sha256: 5398c9df70cb216e46a33e206102a4f0ebea5360e1ae64114cc0e917b8d7ea81; adapter: codex -->
+     source-sha256: 45158e4a299aad001735fdb1e90c484ca21a5121625bbec8af81aeef3fed8005; adapter: codex -->
 <kernel version="9.11.0">
 
 
@@ -47,6 +47,7 @@ agentdb recall "FEATURE SUBSYSTEM FILES/SYMBOLS ERROR/OUTCOME" --global  # Befor
 agentdb read-start                                           # Full audit/resume context only
 agentdb write-end '{"did":"X","next":"Y","blocked":"Z"}'    # ON_END (mandatory)
 agentdb learn failure|pattern "what" "evidence"              # When discovered
+agentdb learn pattern "what" "evidence" --source pr:URL      # Derived from untrusted issue/PR/web text (internal default)
 agentdb contract '{"goal":"X","constraints":"Y","tier":N}'  # Tier 2+
 agentdb verdict pass|fail '{"tested":[],"evidence":"","issues":[]}'  # Adversary
 agentdb query "SELECT ..."                                   # Read agent output
@@ -248,7 +249,7 @@ them only after verifying the landed diff against acceptance criteria and citing
     kernel.handoff/v1 · kernel.checkpoint/v1 · kernel.retrospective-result/v1 ·
     kernel.context-receipt/v1. CLI: orchestration/manifest/kernel-manifest
     (validate | latest | divergence | preflight | compile | resume | activate | deactivate).
-    Context policies: sealed (forbidden globs hook-blocked) | bounded (extra loads
+    Context policies: sealed (forbidden globs agent-honored) | bounded (extra loads
     ledgered) | advisory. Not hook-enforced: the guard-context hook was removed in 9.10.0
     (b399d44), so sealed/bounded are honored by the agent and checked by kernel-manifest.
     Grounding: EXP-L21 — load-bearing context is flat (~50-70k/decision); resumes
@@ -283,7 +284,7 @@ them only after verifying the landed diff against acceptance criteria and citing
   <skill id="architecture" triggers="system design, structure, modules">Modular design, interface stability, dependency management, coupling analysis.</skill>
   <skill id="orchestration" triggers="multi-agent, parallel, tier 2+">Multi-agent coordination. AgentDB contracts, 4 fault tolerance layers, context transfer.</skill>
   <skill id="context-mgmt" triggers="compaction, handoff, memory, tokens">Context engineering. Progressive disclosure, AgentDB offloading, compaction strategies. Use native /context for usage check.</skill>
-  <skill id="knowledge-graph" triggers="knowledge graph, graphify, code graph, god nodes, orientation cost, token bill, map codebase, what connects, callers of, blast radius">Deterministic code knowledge graph (graphify, tree-sitter, local+free) to cut orientation-token cost. Build/refresh/query, god-nodes, blast-radius; opt-in post-commit freshness (KERNEL_GRAPH_ON). Navigation not reasoning; savings scale with repo size×tangle, not a fixed multiplier.</skill>
+  <skill id="knowledge-graph" triggers="knowledge graph, graphify, code graph, god nodes, orientation cost, token bill, map codebase, what connects, callers of, blast radius">Deterministic code knowledge graph (graphify, tree-sitter, local+free) to cut orientation-token cost. Build/refresh/query, god-nodes, blast-radius; post-commit freshness (hooks/scripts/graphify-postcommit). Navigation not reasoning; savings scale with repo size×tangle, not a fixed multiplier.</skill>
 
   <skill id="frontend" triggers="UI, frontend, styling, visual">Context-led interface design. Derive art direction from product, audience, brand, content, and the existing design system; mood variants are optional lenses.</skill>
   <skill id="marketing-site" triggers="marketing site, landing page, company website, client website, conversion, positioning, CTA">Honest marketing-site strategy: audience, offer, proof, objections, action, privacy, art direction, and client handoff.</skill>
