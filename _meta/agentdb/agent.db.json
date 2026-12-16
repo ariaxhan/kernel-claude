@@ -19,7 +19,8 @@
     "016_learning_graph",
     "017_recall_aliases",
     "018_cost_tracking",
-    "019_memory_events_and_softdelete"
+    "019_memory_events_and_softdelete",
+    "020_learning_source"
   ],
   "tables": {
     "compaction_events": [],
@@ -50,7 +51,7 @@
       },
       {
         "agent": "orchestrator",
-        "content": "{\"did\":\"Decontamination APPLIED: 4791 clones removed across project DBs (ariacam 486->2, modelmind 854->165, our4cuts 551->60), 315 unique kept, all backed up to _meta/agentdb/backups/, verified non-lossy via recall --global. Tracked DBs committed+pushed; our4cuts cleaned locally but blocked by its server-side branch protection (needs PR/its own deploy flow)\",\"next\":\"our4cuts agent.db cleanup awaits its own deploy/PR flow (server-side protection blocks direct push). All WS1-7 complete + live.\",\"blocked\":\"our4cuts main is protected — DB cleanup committed there must go through its normal flow\"}",
+        "content": "{\"did\":\"Decontamination APPLIED: 4791 clones removed across project DBs (ariacam 486->2, modelmind 854->165, our4cuts 551->60), 315 unique kept, all backed up to _meta/agentdb/backups/, verified non-lossy via recall --global. Tracked DBs committed+pushed; our4cuts cleaned locally but blocked by its server-side branch protection (needs PR/its own deploy flow)\",\"next\":\"our4cuts agent.db cleanup awaits its own deploy/PR flow (server-side protection blocks direct push). All WS1-7 complete + live.\",\"blocked\":\"our4cuts main is protected \u2014 DB cleanup committed there must go through its normal flow\"}",
         "contract_id": null,
         "id": "CP-20260606123927-74558-13809",
         "ts": "2026-06-06T19:39:27.060Z",
@@ -370,7 +371,7 @@
       },
       {
         "agent": "orchestrator",
-        "content": "{\"did\":\"Reviewed kernel-claude plugin: v8.0.0 on feat/yaml-skill-unification, uncommitted design→frontend rename + docs polish\",\"next\":\"Commit remaining frontend rename + open/merge PR to main; EXP-L21b verification; boot-layer audit\",\"blocked\":\"gh API forbidden from this environment — could not confirm PR/CI live status\"}",
+        "content": "{\"did\":\"Reviewed kernel-claude plugin: v8.0.0 on feat/yaml-skill-unification, uncommitted design\u2192frontend rename + docs polish\",\"next\":\"Commit remaining frontend rename + open/merge PR to main; EXP-L21b verification; boot-layer audit\",\"blocked\":\"gh API forbidden from this environment \u2014 could not confirm PR/CI live status\"}",
         "contract_id": null,
         "id": "CP-20260710204924-35949-18275",
         "ts": "2026-07-11T03:49:24.339Z",
@@ -1895,6 +1896,54 @@
         "id": "CP-20261211140848-24462-22609",
         "ts": "2026-12-11T22:08:48.364Z",
         "type": "checkpoint"
+      },
+      {
+        "agent": "adversary",
+        "content": "{\n  \"result\": \"pass\",\n  \"evidence\": \"Retrospective hygiene reconciliation for #304: GitHub API repos/ariaxhan/kernel-claude/issues/272 independently reports state=closed on 2026-12-15. Underlying cycle already closed; original acceptance tests were not rerun. Preserve contract as history and link this closing verdict.\"\n}",
+        "contract_id": "CR-20261126104721-18121-16815",
+        "id": "VD-20261215181740-64295-32187",
+        "ts": "2026-12-16T02:17:40.372Z",
+        "type": "verdict"
+      },
+      {
+        "agent": "adversary",
+        "content": "{\n  \"result\": \"pass\",\n  \"evidence\": \"Retrospective hygiene reconciliation for #304: GitHub API repos/ariaxhan/kernel-claude/issues/273 independently reports state=closed on 2026-12-15. Underlying cycle already closed; original acceptance tests were not rerun. Preserve contract as history and link this closing verdict.\"\n}",
+        "contract_id": "CR-20261204172311-82318-28764",
+        "id": "VD-20261215181740-64350-8022",
+        "ts": "2026-12-16T02:17:40.466Z",
+        "type": "verdict"
+      },
+      {
+        "agent": "adversary",
+        "content": "{\n  \"result\": \"pass\",\n  \"evidence\": \"Retrospective hygiene reconciliation for #304: GitHub API repos/ariaxhan/kernel-claude/issues/277 independently reports state=closed on 2026-12-15. Underlying cycle already closed; original acceptance tests were not rerun. Preserve contract as history and link this closing verdict.\"\n}",
+        "contract_id": "CR-20261204174908-3536-23100",
+        "id": "VD-20261215181740-64405-16625",
+        "ts": "2026-12-16T02:17:40.562Z",
+        "type": "verdict"
+      },
+      {
+        "agent": "adversary",
+        "content": "{\n  \"result\": \"pass\",\n  \"evidence\": \"Retrospective hygiene reconciliation for #304: GitHub API repos/ariaxhan/kernel-claude/issues/275 independently reports state=closed on 2026-12-15. Underlying cycle already closed; original acceptance tests were not rerun. Preserve contract as history and link this closing verdict.\"\n}",
+        "contract_id": "CR-20261204175156-25498-17123",
+        "id": "VD-20261215181740-64463-10207",
+        "ts": "2026-12-16T02:17:40.660Z",
+        "type": "verdict"
+      },
+      {
+        "agent": "adversary",
+        "content": "{\n  \"result\": \"pass\",\n  \"evidence\": \"Retrospective hygiene reconciliation for #304: GitHub API repos/ariaxhan/kernel-claude/issues/281 independently reports state=closed on 2026-12-15. Underlying cycle already closed; original acceptance tests were not rerun. Preserve contract as history and link this closing verdict.\"\n}",
+        "contract_id": "CR-20261205134646-49488-2019",
+        "id": "VD-20261215181740-64519-2880",
+        "ts": "2026-12-16T02:17:40.758Z",
+        "type": "verdict"
+      },
+      {
+        "agent": "orchestrator",
+        "content": "{\"did\":\"Reconciled five closed-issue contracts with linked retrospective verdicts; fixed stale context schema enforcement and added failing-then-passing regression.\",\"next\":\"Runner verifies and lands #304 commit\",\"blocked\":\"\"}",
+        "contract_id": null,
+        "id": "CP-20261215181741-64650-13242",
+        "ts": "2026-12-16T02:17:41.020Z",
+        "type": "checkpoint"
       }
     ],
     "context_sessions": [
@@ -1946,7 +1995,7 @@
     "cost_tracking": [
       {
         "agent_id": "session",
-        "cost_usd": 0.80561299999999991,
+        "cost_usd": 0.8056129999999999,
         "lane_id": null,
         "max_budget_usd": null,
         "run_id": null,
@@ -2627,7 +2676,7 @@
       {
         "context": null,
         "domain": "testing",
-        "error": "Exit code 1\n===== metabrain\nagent-memory agents ai llm memory python self-improving sqlite ai-agents claude-code codex llms-txt mcp mcp-server model-context-protocol\n-- releases:\n-- default branch:\nUnknown JSON field: \"defaultBranch\"\nAvailable fields:\n  archivedAt\n  assignableUsers\n  codeOfConduct\n  contactLinks\n  createdAt\n  defaultBranchRef\n  deleteBranchOnMerge\n  description\n  diskUsage\n  forkCount\n  fundingLinks\n  hasDiscussionsEnabled\n  hasIssuesEnabled\n  hasProjectsEnabled\n  hasWikiEnabled\n  homepageUrl\n  id\n  isArchived\n  isBlankIssuesEnabled\n  isEmpty\n  isFork\n  isInOrganization\n  isMirror\n  isPrivate\n  isSecurityPolicyEnabled\n  isTemplate\n  isUserConfigurationRepository\n  issueTemplates\n  issues\n  labels\n  languages\n  latestRelease\n  licenseInfo\n  mentionableUsers\n  mergeCommitAllowed\n  milestones\n  mirrorUrl\n  name\n  nameWithOwner\n  openGraphImageUrl\n  owner\n  parent\n  primaryLanguage\n  projects\n  projectsV2\n  pullRequestTemplates\n  pullRequests\n  pushedAt\n  rebaseMergeAllowed\n  repositoryTopics\n  securityPolicyUrl\n  squashMergeAllowed\n  sshUrl\n  stargazerCount\n  templateRepository\n  updatedAt\n  url\n  usesCustomOpenGraphImage\n  viewerCanAdminister\n  viewerDefaultCommitEmail\n  viewerDefaultMergeMethod\n  viewerHasStarred\n  viewerPermission\n  viewerPossibleCommitEmails\n  viewerSubscription\n  visibility\n  watchers\n===== agentmailkit\nclaude-code digest email-automation llm self-hosted python ai-agents codex email-digest local-first mcp mcp-server model-context-protocol rss\n-- releases:\n-- default branch:\nUnknown JSON field: \"defaultBranch\"\nAvailable fields:\n  archivedAt\n  assignableUsers\n  codeOfConduct\n  contactLinks\n  createdAt\n  defaultBranchRef\n  deleteBranchOnMerge\n  description\n  diskUsage\n  forkCount\n  fundingLinks\n  hasDiscussionsEnabled\n  hasIssuesEnabled\n  hasProjectsEnabled\n  hasWikiEnabled\n  homepageUrl\n  id\n  isArchived\n  isBlankIssuesEnabled\n  isEmpty\n  isFork\n  isInOrganization\n  isMirror\n  isPrivate\n  isSecurityPolicyEnabled\n  isTemplate\n  isUserConfigurationRepository\n  issueTemplates\n  issues\n  labels\n  languages\n  latestRelease\n  licenseInfo\n  mentionableUsers\n  mergeCommitAllowed\n  milestones\n  mirrorUrl\n  name\n  nameWithOwner\n  openGraphImageUrl\n  owner\n  parent\n  primaryLanguage\n  projects\n  projectsV2\n  pullRequestTemplates\n  pullRequests\n  pushedAt\n  rebaseMergeAllowed\n  repositoryTopics\n  securityPolicyUrl\n  squashMergeAllowed\n  sshUrl\n  stargazerCount\n  templateRepository\n  updatedAt\n  url\n  usesCustomOpenGraphImage\n  viewerCanAdminister\n  viewerDefaultCommitEmail\n  viewerDefaultMergeMethod\n  viewerHasStarred\n  viewerPermission\n  viewerPossibleCommitEmails\n  viewerSubscription\n  visibility\n  watchers\n===== site-spec\naccessibility ai anti-slop deterministic llm seo static-site-generator structured-data typescript llms-txt robots-txt seo-audit web-crawler website-audit ai-searchability claude-code codex mcp mcp-server model-context-protocol\n-- releases:\nv0.3.0 — the foundation auditor + fixer\tLatest\tv0.3.0\t2026-07-14T07:25:49Z\nv0.2.0 — the live website auditor\t\tv0.2.0\t2026-07-14T06:10:49Z\nv0.1.0 — the offline engine spine\t\tv0.1.0\t2026-07-14T05:49:43Z\n-- default branch:\nUnknown JSON field: \"defaultBranch\"\nAvailable fields:\n  archivedAt\n  assignableUsers\n  codeOfConduct\n  contactLinks\n  createdAt\n  defaultBranchRef\n  deleteBranchOnMerge\n  description\n  diskUsage\n  forkCount\n  fundingLinks\n  hasDiscussionsEnabled\n  hasIssuesEnabled\n  hasProjectsEnabled\n  hasWikiEnabled\n  homepageUrl\n  id\n  isArchived\n  isBlankIssuesEnabled\n  isEmpty\n  isFork\n  isInOrganization\n  isMirror\n  isPrivate\n  isSecurityPolicyEnabled\n  isTemplate\n  isUserConfigurationRepository\n  issueTemplates\n  issues\n  labels\n  languages\n  latestRelease\n  licenseInfo\n  mentionableUsers\n  mergeCommitAllowed\n  milestones\n  mirrorUrl\n  name\n  nameWithOwner\n  openGraphImageUrl\n  owner\n  parent\n  primaryLanguage\n  projects\n  projectsV2\n  pullRequestTemplates\n  pullRequests\n  pushedAt\n  rebaseMergeAllowed\n  repositoryTopics\n  securityPolicyUrl\n  squashMergeAllowed\n  sshUrl\n  stargazerCount\n  templateRepository\n  updatedAt\n  url\n  usesCustomOpenGraphImage\n  viewerCanAdminister\n  viewerDefaultCommitEmail\n  viewerDefaultMergeMethod\n  viewerHasStarred\n  viewerPermission\n  viewerPossibleCommitEmails\n  viewerSubscription\n  visibility\n  watchers",
+        "error": "Exit code 1\n===== metabrain\nagent-memory agents ai llm memory python self-improving sqlite ai-agents claude-code codex llms-txt mcp mcp-server model-context-protocol\n-- releases:\n-- default branch:\nUnknown JSON field: \"defaultBranch\"\nAvailable fields:\n  archivedAt\n  assignableUsers\n  codeOfConduct\n  contactLinks\n  createdAt\n  defaultBranchRef\n  deleteBranchOnMerge\n  description\n  diskUsage\n  forkCount\n  fundingLinks\n  hasDiscussionsEnabled\n  hasIssuesEnabled\n  hasProjectsEnabled\n  hasWikiEnabled\n  homepageUrl\n  id\n  isArchived\n  isBlankIssuesEnabled\n  isEmpty\n  isFork\n  isInOrganization\n  isMirror\n  isPrivate\n  isSecurityPolicyEnabled\n  isTemplate\n  isUserConfigurationRepository\n  issueTemplates\n  issues\n  labels\n  languages\n  latestRelease\n  licenseInfo\n  mentionableUsers\n  mergeCommitAllowed\n  milestones\n  mirrorUrl\n  name\n  nameWithOwner\n  openGraphImageUrl\n  owner\n  parent\n  primaryLanguage\n  projects\n  projectsV2\n  pullRequestTemplates\n  pullRequests\n  pushedAt\n  rebaseMergeAllowed\n  repositoryTopics\n  securityPolicyUrl\n  squashMergeAllowed\n  sshUrl\n  stargazerCount\n  templateRepository\n  updatedAt\n  url\n  usesCustomOpenGraphImage\n  viewerCanAdminister\n  viewerDefaultCommitEmail\n  viewerDefaultMergeMethod\n  viewerHasStarred\n  viewerPermission\n  viewerPossibleCommitEmails\n  viewerSubscription\n  visibility\n  watchers\n===== agentmailkit\nclaude-code digest email-automation llm self-hosted python ai-agents codex email-digest local-first mcp mcp-server model-context-protocol rss\n-- releases:\n-- default branch:\nUnknown JSON field: \"defaultBranch\"\nAvailable fields:\n  archivedAt\n  assignableUsers\n  codeOfConduct\n  contactLinks\n  createdAt\n  defaultBranchRef\n  deleteBranchOnMerge\n  description\n  diskUsage\n  forkCount\n  fundingLinks\n  hasDiscussionsEnabled\n  hasIssuesEnabled\n  hasProjectsEnabled\n  hasWikiEnabled\n  homepageUrl\n  id\n  isArchived\n  isBlankIssuesEnabled\n  isEmpty\n  isFork\n  isInOrganization\n  isMirror\n  isPrivate\n  isSecurityPolicyEnabled\n  isTemplate\n  isUserConfigurationRepository\n  issueTemplates\n  issues\n  labels\n  languages\n  latestRelease\n  licenseInfo\n  mentionableUsers\n  mergeCommitAllowed\n  milestones\n  mirrorUrl\n  name\n  nameWithOwner\n  openGraphImageUrl\n  owner\n  parent\n  primaryLanguage\n  projects\n  projectsV2\n  pullRequestTemplates\n  pullRequests\n  pushedAt\n  rebaseMergeAllowed\n  repositoryTopics\n  securityPolicyUrl\n  squashMergeAllowed\n  sshUrl\n  stargazerCount\n  templateRepository\n  updatedAt\n  url\n  usesCustomOpenGraphImage\n  viewerCanAdminister\n  viewerDefaultCommitEmail\n  viewerDefaultMergeMethod\n  viewerHasStarred\n  viewerPermission\n  viewerPossibleCommitEmails\n  viewerSubscription\n  visibility\n  watchers\n===== site-spec\naccessibility ai anti-slop deterministic llm seo static-site-generator structured-data typescript llms-txt robots-txt seo-audit web-crawler website-audit ai-searchability claude-code codex mcp mcp-server model-context-protocol\n-- releases:\nv0.3.0 \u2014 the foundation auditor + fixer\tLatest\tv0.3.0\t2026-07-14T07:25:49Z\nv0.2.0 \u2014 the live website auditor\t\tv0.2.0\t2026-07-14T06:10:49Z\nv0.1.0 \u2014 the offline engine spine\t\tv0.1.0\t2026-07-14T05:49:43Z\n-- default branch:\nUnknown JSON field: \"defaultBranch\"\nAvailable fields:\n  archivedAt\n  assignableUsers\n  codeOfConduct\n  contactLinks\n  createdAt\n  defaultBranchRef\n  deleteBranchOnMerge\n  description\n  diskUsage\n  forkCount\n  fundingLinks\n  hasDiscussionsEnabled\n  hasIssuesEnabled\n  hasProjectsEnabled\n  hasWikiEnabled\n  homepageUrl\n  id\n  isArchived\n  isBlankIssuesEnabled\n  isEmpty\n  isFork\n  isInOrganization\n  isMirror\n  isPrivate\n  isSecurityPolicyEnabled\n  isTemplate\n  isUserConfigurationRepository\n  issueTemplates\n  issues\n  labels\n  languages\n  latestRelease\n  licenseInfo\n  mentionableUsers\n  mergeCommitAllowed\n  milestones\n  mirrorUrl\n  name\n  nameWithOwner\n  openGraphImageUrl\n  owner\n  parent\n  primaryLanguage\n  projects\n  projectsV2\n  pullRequestTemplates\n  pullRequests\n  pushedAt\n  rebaseMergeAllowed\n  repositoryTopics\n  securityPolicyUrl\n  squashMergeAllowed\n  sshUrl\n  stargazerCount\n  templateRepository\n  updatedAt\n  url\n  usesCustomOpenGraphImage\n  viewerCanAdminister\n  viewerDefaultCommitEmail\n  viewerDefaultMergeMethod\n  viewerHasStarred\n  viewerPermission\n  viewerPossibleCommitEmails\n  viewerSubscription\n  visibility\n  watchers",
         "file": "",
         "id": 42,
         "tool": "Bash",
@@ -2654,7 +2703,7 @@
       {
         "context": null,
         "domain": "infrastructure",
-        "error": "Exit code 1\n# CODINGVAULT (inherits the root runtime + NEXUS; code lives here)\n\nThe loop, tiering, delegation, verification, and ship mechanics come from the root layer and\nskills. This file adds only what is code-vault-specific: the hard invariants and the playbooks.\nA project's own `.claude/` overrides everything here EXCEPT I0.\n\nMemory and persistence are default behavior here too: `agentdb recall` first, commission per\nlogical unit, chronicle at the end, lesson learned to agentdb. No code-vault exemption.\n\n## Subagent routing\n\nModel, effort, and prompt are the dispatching agent's call, made per task. Start from the working\nrecommendation in `Vaults/_meta/reference/coordination/model-routing.md` (never route cold, never\nroute by prestige), then decide and state your pick in one line. Cross-harness mechanics\n(codex-lane.sh, traced_claude) live in\n`Vaults/_meta/reference/coordination/multi-agent-coordination.md`. High-consequence builders never\ngrade their own work; use a fresh independent verifier.\n\n## I0. Invariants (violation = stop, regroup, redo)\n\n- **I0.1** Commit before move: never `mv`/`rm` in `_meta/` without committing first.\n  Untracked = unrecoverable. New `_meta/` file → commit immediately.\n- **I0.4** No AI attribution on commits: no `Co-Authored-By`, no \"Generated with\", ever.\n- **I0.5** Never `--no-verify`; fix the gate. Sole machine carve-out: the kernel plugin's\n  `session-end.sh` + `pre-compact-commit.sh` (verify would re-invoke the hook chain).\n- **I0.6** Subagents report; the main agent commits. Sole carve-out: a landing lane explicitly\n  dispatched to commit (e.g. burn-lander, or a prompt that grants it in so many words). Everyone\n  else: report, never `git commit`.\n- **I0.7** Frontend: no Inter, no emoji, no generic AI aesthetic (`kernel:frontend`).\n- **I0.8** Push immediately after every commit, including main (root ship mechanics). Only\n  exception: a deliberately throwaway branch, stated out loud.\n- **I0.8b** **Done means MERGED INTO THE DEFAULT BRANCH.** Not committed, not pushed, not \"on a\n  branch\", not \"PR opened\". Work that ends on a feature branch has shipped nothing, however green\n  its tests are, and must never be reported as a completed deliverable. Before saying a thing is\n  done, run `git log --oneline origin/<default>..HEAD` and confirm it is empty. If a merge is\n  genuinely blocked, name the blocker in the same breath as reporting the work, and leave the\n  branch named in the handoff so it cannot be silently lost.\n- **I0.9** No secrets in tree, logs, or commit messages. `.env*` / `.envrc` / `.mcp.json`\n  gitignored. Leak → rotate + scrub.\n- **I0.10/11** Every spawn contract names allowed tools + file globs; sensitive scopes\n  (auth, payments, PII, secrets) get explicit capability limits, default-deny destructive/\n  network/credential access.\n- **I0.12** No hallucinated APIs: an external call you haven't grepped in-repo resolves\n  through installed package source or official docs before you write it.\n- **I0.13** Anchor-drift = stop, `kernel:handoff`, `/clear`. Triggers: repeated failed gate,\n  patch churn, 3 low-information replies, user signal. Self-detection is unreliable; accept\n  external triggers.\n- **I0.14** **No worktrees for agent work.** Never create one to give yourself a private tree;\n  work inline on the current branch. If work genuinely cannot share a tree, stop and get a\n  decision first.\n  **One scoped exception, granted by Aria 2026-08-25:** the issue-pipeline runner\n  (`_meta/services/issue-pipeline/dispatch.sh`) creates a throwaway worktree per lane, precisely\n  so it never has to touch a working tree it did not create. That is the opposite of the failure\n  this rule guards: it exists because `our4cuts` carried 57 of Aria's uncommitted files through\n  13 automated lanes and had to come out byte-identical. The runner removes each worktree in a\n  trap and `git worktree prune`s on startup. Any other use still needs a decision first.\n- **I0.15** Critical safety (destructive commands, secrets, push protection) is enforced by\n  hooks, not honor-system. The agent cannot bypass its own rules; the hook can.\n- **I0.16** Artifact-first output. A requested reply, explanation, draft, report, review,\n  plan, brief, or other substantive deliverable is a document in the requested format and\n  location. If unstated, use the nearest project convention, then a clearly named durable\n  file near the work. Never replace it with long chat or terminal text. Chat only gives the\n  exact path and a few verification facts. If uncertain whether a file is wanted, create it.\n\n## Code playbooks (the non-generic parts)\n\n- **Bug fix:** reproduce first (can't reproduce → can't fix); grep siblings and root-cause\n  the CLASS, not the symptom; patch all siblings in this change or write survivors to\n  `_meta/plans/<bug>.md`; regression test fails-before/passes-after.\n- **Feature:** failures-first research map in `_meta/research/<topic>.md` before non-trivial\n  builds (spawn `kernel:deep-diver`); search-first, a close match within the same ownership\n  boundary gets extended, never forked; smallest viable change; if a fix would repeat on the\n  next file, promote to a shared module now.\n- **Bulk mechanical (rename/migrate/regenerate N things):** commit a clean baseline FIRST,\n  script it (deterministic beats agentic), dry-run on 1-2 files, inspect the diff, then run\n  the full set. Subagents only when a script is genuinely impossible.\n- **Refactor:** full sweep audit before touching anything; behavior-preserving only (tests\n  green before AND after); the file ends shorter or no longer; commit per logical step.\n- **Data migration:** backup + record the path in the commit; idempotent by construction;\n  dry-run on fixtures with row counts before/after; rollback path written BEFORE any\n---",
+        "error": "Exit code 1\n# CODINGVAULT (inherits the root runtime + NEXUS; code lives here)\n\nThe loop, tiering, delegation, verification, and ship mechanics come from the root layer and\nskills. This file adds only what is code-vault-specific: the hard invariants and the playbooks.\nA project's own `.claude/` overrides everything here EXCEPT I0.\n\nMemory and persistence are default behavior here too: `agentdb recall` first, commission per\nlogical unit, chronicle at the end, lesson learned to agentdb. No code-vault exemption.\n\n## Subagent routing\n\nModel, effort, and prompt are the dispatching agent's call, made per task. Start from the working\nrecommendation in `Vaults/_meta/reference/coordination/model-routing.md` (never route cold, never\nroute by prestige), then decide and state your pick in one line. Cross-harness mechanics\n(codex-lane.sh, traced_claude) live in\n`Vaults/_meta/reference/coordination/multi-agent-coordination.md`. High-consequence builders never\ngrade their own work; use a fresh independent verifier.\n\n## I0. Invariants (violation = stop, regroup, redo)\n\n- **I0.1** Commit before move: never `mv`/`rm` in `_meta/` without committing first.\n  Untracked = unrecoverable. New `_meta/` file \u2192 commit immediately.\n- **I0.4** No AI attribution on commits: no `Co-Authored-By`, no \"Generated with\", ever.\n- **I0.5** Never `--no-verify`; fix the gate. Sole machine carve-out: the kernel plugin's\n  `session-end.sh` + `pre-compact-commit.sh` (verify would re-invoke the hook chain).\n- **I0.6** Subagents report; the main agent commits. Sole carve-out: a landing lane explicitly\n  dispatched to commit (e.g. burn-lander, or a prompt that grants it in so many words). Everyone\n  else: report, never `git commit`.\n- **I0.7** Frontend: no Inter, no emoji, no generic AI aesthetic (`kernel:frontend`).\n- **I0.8** Push immediately after every commit, including main (root ship mechanics). Only\n  exception: a deliberately throwaway branch, stated out loud.\n- **I0.8b** **Done means MERGED INTO THE DEFAULT BRANCH.** Not committed, not pushed, not \"on a\n  branch\", not \"PR opened\". Work that ends on a feature branch has shipped nothing, however green\n  its tests are, and must never be reported as a completed deliverable. Before saying a thing is\n  done, run `git log --oneline origin/<default>..HEAD` and confirm it is empty. If a merge is\n  genuinely blocked, name the blocker in the same breath as reporting the work, and leave the\n  branch named in the handoff so it cannot be silently lost.\n- **I0.9** No secrets in tree, logs, or commit messages. `.env*` / `.envrc` / `.mcp.json`\n  gitignored. Leak \u2192 rotate + scrub.\n- **I0.10/11** Every spawn contract names allowed tools + file globs; sensitive scopes\n  (auth, payments, PII, secrets) get explicit capability limits, default-deny destructive/\n  network/credential access.\n- **I0.12** No hallucinated APIs: an external call you haven't grepped in-repo resolves\n  through installed package source or official docs before you write it.\n- **I0.13** Anchor-drift = stop, `kernel:handoff`, `/clear`. Triggers: repeated failed gate,\n  patch churn, 3 low-information replies, user signal. Self-detection is unreliable; accept\n  external triggers.\n- **I0.14** **No worktrees for agent work.** Never create one to give yourself a private tree;\n  work inline on the current branch. If work genuinely cannot share a tree, stop and get a\n  decision first.\n  **One scoped exception, granted by Aria 2026-08-25:** the issue-pipeline runner\n  (`_meta/services/issue-pipeline/dispatch.sh`) creates a throwaway worktree per lane, precisely\n  so it never has to touch a working tree it did not create. That is the opposite of the failure\n  this rule guards: it exists because `our4cuts` carried 57 of Aria's uncommitted files through\n  13 automated lanes and had to come out byte-identical. The runner removes each worktree in a\n  trap and `git worktree prune`s on startup. Any other use still needs a decision first.\n- **I0.15** Critical safety (destructive commands, secrets, push protection) is enforced by\n  hooks, not honor-system. The agent cannot bypass its own rules; the hook can.\n- **I0.16** Artifact-first output. A requested reply, explanation, draft, report, review,\n  plan, brief, or other substantive deliverable is a document in the requested format and\n  location. If unstated, use the nearest project convention, then a clearly named durable\n  file near the work. Never replace it with long chat or terminal text. Chat only gives the\n  exact path and a few verification facts. If uncertain whether a file is wanted, create it.\n\n## Code playbooks (the non-generic parts)\n\n- **Bug fix:** reproduce first (can't reproduce \u2192 can't fix); grep siblings and root-cause\n  the CLASS, not the symptom; patch all siblings in this change or write survivors to\n  `_meta/plans/<bug>.md`; regression test fails-before/passes-after.\n- **Feature:** failures-first research map in `_meta/research/<topic>.md` before non-trivial\n  builds (spawn `kernel:deep-diver`); search-first, a close match within the same ownership\n  boundary gets extended, never forked; smallest viable change; if a fix would repeat on the\n  next file, promote to a shared module now.\n- **Bulk mechanical (rename/migrate/regenerate N things):** commit a clean baseline FIRST,\n  script it (deterministic beats agentic), dry-run on 1-2 files, inspect the diff, then run\n  the full set. Subagents only when a script is genuinely impossible.\n- **Refactor:** full sweep audit before touching anything; behavior-preserving only (tests\n  green before AND after); the file ends shorter or no longer; commit per logical step.\n- **Data migration:** backup + record the path in the commit; idempotent by construction;\n  dry-run on fixtures with row counts before/after; rollback path written BEFORE any\n---",
         "file": "",
         "id": 45,
         "tool": "Bash",
@@ -2726,7 +2775,7 @@
       {
         "context": null,
         "domain": "infrastructure",
-        "error": "Exit code 1\n _meta/reports/codex-parity-audit-2026-08-27.md | 243 +++++++++++++++++++++++++\n docs/kernel-9/HOST-CAPABILITIES.md             |  15 +-\n governance/hosts.json                          |  18 +-\n hooks/scripts/common.sh                        |  18 +-\n hooks/scripts/detect-secrets.sh                |  16 +-\n hooks/scripts/guard-config.sh                  |  12 +-\n scripts/generate-adapters.py                   |  18 +-\n tests/run-tests.sh                             |  62 ++++++-\n 8 files changed, 384 insertions(+), 18 deletions(-)\n✋ [vault-meta-frontmatter-guard] These _meta docs lack the metadata contract (type + status + created):\n  _meta/reports/codex-parity-audit-2026-08-27.md\nThe doc-graph discipline: every _meta note is born typed + linkable.\nFix (deterministic, free):\n  python3 _meta/services/backfill-frontmatter.py . --apply && git add -u\nOverride (rare):  ALLOW_UNTYPED=1 git commit ...",
+        "error": "Exit code 1\n _meta/reports/codex-parity-audit-2026-08-27.md | 243 +++++++++++++++++++++++++\n docs/kernel-9/HOST-CAPABILITIES.md             |  15 +-\n governance/hosts.json                          |  18 +-\n hooks/scripts/common.sh                        |  18 +-\n hooks/scripts/detect-secrets.sh                |  16 +-\n hooks/scripts/guard-config.sh                  |  12 +-\n scripts/generate-adapters.py                   |  18 +-\n tests/run-tests.sh                             |  62 ++++++-\n 8 files changed, 384 insertions(+), 18 deletions(-)\n\u270b [vault-meta-frontmatter-guard] These _meta docs lack the metadata contract (type + status + created):\n  _meta/reports/codex-parity-audit-2026-08-27.md\nThe doc-graph discipline: every _meta note is born typed + linkable.\nFix (deterministic, free):\n  python3 _meta/services/backfill-frontmatter.py . --apply && git add -u\nOverride (rare):  ALLOW_UNTYPED=1 git commit ...",
         "file": "",
         "id": 53,
         "tool": "Bash",
@@ -2825,7 +2874,7 @@
       {
         "context": null,
         "domain": "infrastructure",
-        "error": "Exit code 1\nec60661 retrospective: extract intelligence, not hygiene\n✋ [vault-sqlite-guard] Refusing to commit binary SQLite database(s):\n  _meta/personal-context/personal-context.sqlite3\nRule: never commit a .db: gitignore it, commit a deterministic JSON mirror.\n      → Vaults/_meta/reference/memory/sqlite-mirror-protocol.md\nFix:\n  • add the db to .gitignore, then:  git rm --cached <file>\n  • commit the <name>.db.json mirror instead (see agentdb / project-atlas 'atlas mirror')\n  • genuinely-binary artifact that MUST ship? track it with Git LFS, then:\n        ALLOW_SQLITE=1 git commit ...",
+        "error": "Exit code 1\nec60661 retrospective: extract intelligence, not hygiene\n\u270b [vault-sqlite-guard] Refusing to commit binary SQLite database(s):\n  _meta/personal-context/personal-context.sqlite3\nRule: never commit a .db: gitignore it, commit a deterministic JSON mirror.\n      \u2192 Vaults/_meta/reference/memory/sqlite-mirror-protocol.md\nFix:\n  \u2022 add the db to .gitignore, then:  git rm --cached <file>\n  \u2022 commit the <name>.db.json mirror instead (see agentdb / project-atlas 'atlas mirror')\n  \u2022 genuinely-binary artifact that MUST ship? track it with Git LFS, then:\n        ALLOW_SQLITE=1 git commit ...",
         "file": "",
         "id": 64,
         "tool": "Bash",
@@ -3059,7 +3108,7 @@
       {
         "context": null,
         "domain": "infrastructure",
-        "error": "Exit code 2\n  detect_vaults finds primary... FAIL\n  retrospective has output format... FAIL\n  retrospective has cluster analysis... FAIL\n  retrospective queries current learning schema... FAIL\n  commands have github layer... FAIL\n  violation corpus: gates still refuse, and fail as declared... FAIL\n  no function lost its last caller without a verdict... FAIL\nResults: 414 passed, 7 failed\nThe following paths are ignored by one of your .gitignore files:\ngraphify-out\nhint: Use -f if you really want to add them.\nhint: Disable this message with \"git config set advice.addIgnoredFile false\"\n0\n✔ kernel is already at the latest version (9.9.0).\n9.9.0\ncurrent\nugrep: warning: /Users/slowember/.claude/plugins/cache/kernel-marketplace/kernel/9.9.1/hooks/hooks.json: No such file or directory",
+        "error": "Exit code 2\n  detect_vaults finds primary... FAIL\n  retrospective has output format... FAIL\n  retrospective has cluster analysis... FAIL\n  retrospective queries current learning schema... FAIL\n  commands have github layer... FAIL\n  violation corpus: gates still refuse, and fail as declared... FAIL\n  no function lost its last caller without a verdict... FAIL\nResults: 414 passed, 7 failed\nThe following paths are ignored by one of your .gitignore files:\ngraphify-out\nhint: Use -f if you really want to add them.\nhint: Disable this message with \"git config set advice.addIgnoredFile false\"\n0\n\u2714 kernel is already at the latest version (9.9.0).\n9.9.0\ncurrent\nugrep: warning: /Users/slowember/.claude/plugins/cache/kernel-marketplace/kernel/9.9.1/hooks/hooks.json: No such file or directory",
         "file": "",
         "id": 90,
         "tool": "Bash",
@@ -26830,7 +26879,7 @@
         "check_cmd": null,
         "check_cwd": null,
         "domain": "kernel-claude",
-        "evidence": "dream-retrieval.md — Pragmatist-hardened design survived council. A5 load_count is the non-negotiable add over pure-minimalist (hit_count poisoned by read-start blanket bump otherwise).",
+        "evidence": "dream-retrieval.md \u2014 Pragmatist-hardened design survived council. A5 load_count is the non-negotiable add over pure-minimalist (hit_count poisoned by read-start blanket bump otherwise).",
         "hit_count": 7,
         "id": "LRN-20260606095613-95225-21898",
         "insight": "Retrieval fix split: ship recall dedup+visibility+recalibrate+load_count now (cascades safe); offer scope/recall --global/promote as opt-in tools; defer decontaminate --apply until --global proves the global brain earns the W8 risk",
@@ -26850,7 +26899,7 @@
         "evidence": "agentdb cmd_recall v7.15; verified on sqlite 3.43.2 scratch DBs",
         "hit_count": 10,
         "id": "LRN-20260606101828-39006-24196",
-        "insight": "bm25() cannot be used inside an aggregate or GROUP BY in SQLite FTS5 — the optimizer flattens the subquery and throws 'unable to use function bm25 in the requested context'. Dedup ranked FTS results in awk (post-query), not in SQL.",
+        "insight": "bm25() cannot be used inside an aggregate or GROUP BY in SQLite FTS5 \u2014 the optimizer flattens the subquery and throws 'unable to use function bm25 in the requested context'. Dedup ranked FTS results in awk (post-query), not in SQL.",
         "last_hit": "2026-12-05T21:47:44.640Z",
         "load_count": 134,
         "sensitivity": "low",
@@ -28284,6 +28333,24 @@
         "sensitivity": "low",
         "ts": "2026-12-10T11:48:56.688Z",
         "type": "gotcha",
+        "visibility": "agent"
+      },
+      {
+        "archived_at": null,
+        "archived_reason": null,
+        "check_cmd": null,
+        "check_cwd": null,
+        "domain": "checkout",
+        "evidence": "Issue #304: manifest regression failed on stale hook annotations, then passed after agent/runtime ownership corrections.",
+        "hit_count": 0,
+        "id": "LRN-20261215181740-64574-11483",
+        "insight": "Context schema enforcement annotations must track hook removal.",
+        "last_hit": null,
+        "load_count": 0,
+        "sensitivity": "low",
+        "source": "internal",
+        "ts": "2026-12-16T02:17:40.902Z",
+        "type": "pattern",
         "visibility": "agent"
       }
     ],
@@ -65577,6 +65644,156 @@
         "source_row_id": null,
         "subject_id": "LRN-20261210034856-83055-735",
         "ts": "2026-12-10T11:48:56.753Z"
+      },
+      {
+        "actor": "/Users/slowember/.codex/packages/standalone/releases/0.163.0-aarch64-apple-darwin/bin/codex",
+        "event_id": "checkout--20261216021704-63220-485725613",
+        "import_batch_id": null,
+        "inference_method": null,
+        "kind": "recall_call",
+        "object_id": null,
+        "payload": "{\"query\":\"guard-context schemas policy forbidden verdict\",\"hits\":1,\"global\":1}",
+        "reason": "recall call: 1 displayed",
+        "schema_version": 1,
+        "source_db": null,
+        "source_row_id": null,
+        "subject_id": null,
+        "ts": "2026-12-16T02:17:04.583Z"
+      },
+      {
+        "actor": null,
+        "event_id": "checkout--20261216021704-63220-2747417493",
+        "import_batch_id": null,
+        "inference_method": null,
+        "kind": "retrieved",
+        "object_id": null,
+        "payload": "{\"query\":\"guard-context schemas policy forbidden verdict\",\"candidate_ids\":[\"LRN-20261204172818-30416-1563\",\"LRN-20260828200309-51691-28248\",\"LRN-20260810111330-536-7616\",\"LRN-20260827155324-60996-7687\",\"LRN-20260706173657-3978-22856\",\"LRN-20260804171748-16916-3546\",\"LRN-20260809131752-17996-28874\",\"LRN-20261204175457-42238-20345\",\"LRN-20260829012842-76718-21515\",\"LRN-20260606101828-39006-24196\",\"LRN-20260829013626-9984-28425\",\"LRN-20260829011704-15056-2523\",\"LRN-20260901170733-68402-15944\",\"LRN-20260829002924-6452-4467\",\"LRN-20260805100017-34313-7587\",\"LRN-20260827152549-67843-7150\",\"LRN-20261209152901-25385-30991\",\"LRN-20260829004926-96101-7357\",\"LRN-20260810112733-36532-15744\",\"LRN-20260806001933-60944-7471\",\"LRN-20260805102324-28563-7912\"]}",
+        "reason": "recall query ran",
+        "schema_version": 1,
+        "source_db": null,
+        "source_row_id": null,
+        "subject_id": null,
+        "ts": "2026-12-16T02:17:04.630Z"
+      },
+      {
+        "actor": null,
+        "event_id": "checkout--20261216021704-63220-476026230",
+        "import_batch_id": null,
+        "inference_method": null,
+        "kind": "surfaced",
+        "object_id": null,
+        "payload": "{\"query\":\"guard-context schemas policy forbidden verdict\"}",
+        "reason": "recall displayed (local)",
+        "schema_version": 1,
+        "source_db": null,
+        "source_row_id": null,
+        "subject_id": "LRN-20261204172818-30416-1563",
+        "ts": "2026-12-16T02:17:04.675Z"
+      },
+      {
+        "actor": null,
+        "event_id": "checkout--20261216021704-63220-1465018822",
+        "import_batch_id": null,
+        "inference_method": null,
+        "kind": "reinforced",
+        "object_id": null,
+        "payload": "{\"query\":\"guard-context schemas policy forbidden verdict\"}",
+        "reason": "recall hit: displayed for a task query",
+        "schema_version": 1,
+        "source_db": null,
+        "source_row_id": null,
+        "subject_id": "LRN-20261204172818-30416-1563",
+        "ts": "2026-12-16T02:17:04.713Z"
+      },
+      {
+        "actor": null,
+        "event_id": "checkout--20261216021740-64295-1285713479",
+        "import_batch_id": null,
+        "inference_method": "weak: session-level QA outcome, not a per-memory observation",
+        "kind": "session_outcome",
+        "object_id": null,
+        "payload": "{\"result\":\"pass\",\"contract_id\":\"CR-20261126104721-18121-16815\"}",
+        "reason": "verdict: pass",
+        "schema_version": 1,
+        "source_db": null,
+        "source_row_id": null,
+        "subject_id": null,
+        "ts": "2026-12-16T02:17:40.421Z"
+      },
+      {
+        "actor": null,
+        "event_id": "checkout--20261216021740-64350-80920394",
+        "import_batch_id": null,
+        "inference_method": "weak: session-level QA outcome, not a per-memory observation",
+        "kind": "session_outcome",
+        "object_id": null,
+        "payload": "{\"result\":\"pass\",\"contract_id\":\"CR-20261204172311-82318-28764\"}",
+        "reason": "verdict: pass",
+        "schema_version": 1,
+        "source_db": null,
+        "source_row_id": null,
+        "subject_id": null,
+        "ts": "2026-12-16T02:17:40.515Z"
+      },
+      {
+        "actor": null,
+        "event_id": "checkout--20261216021740-64405-2152827310",
+        "import_batch_id": null,
+        "inference_method": "weak: session-level QA outcome, not a per-memory observation",
+        "kind": "session_outcome",
+        "object_id": null,
+        "payload": "{\"result\":\"pass\",\"contract_id\":\"CR-20261204174908-3536-23100\"}",
+        "reason": "verdict: pass",
+        "schema_version": 1,
+        "source_db": null,
+        "source_row_id": null,
+        "subject_id": null,
+        "ts": "2026-12-16T02:17:40.611Z"
+      },
+      {
+        "actor": null,
+        "event_id": "checkout--20261216021740-64463-278871835",
+        "import_batch_id": null,
+        "inference_method": "weak: session-level QA outcome, not a per-memory observation",
+        "kind": "session_outcome",
+        "object_id": null,
+        "payload": "{\"result\":\"pass\",\"contract_id\":\"CR-20261204175156-25498-17123\"}",
+        "reason": "verdict: pass",
+        "schema_version": 1,
+        "source_db": null,
+        "source_row_id": null,
+        "subject_id": null,
+        "ts": "2026-12-16T02:17:40.710Z"
+      },
+      {
+        "actor": null,
+        "event_id": "checkout--20261216021740-64519-1288876",
+        "import_batch_id": null,
+        "inference_method": "weak: session-level QA outcome, not a per-memory observation",
+        "kind": "session_outcome",
+        "object_id": null,
+        "payload": "{\"result\":\"pass\",\"contract_id\":\"CR-20261205134646-49488-2019\"}",
+        "reason": "verdict: pass",
+        "schema_version": 1,
+        "source_db": null,
+        "source_row_id": null,
+        "subject_id": null,
+        "ts": "2026-12-16T02:17:40.809Z"
+      },
+      {
+        "actor": null,
+        "event_id": "checkout--20261216021740-64574-2084815792",
+        "import_batch_id": null,
+        "inference_method": null,
+        "kind": "created",
+        "object_id": null,
+        "payload": "{\"type\":\"pattern\",\"domain\":\"checkout\"}",
+        "reason": "learn: new insight recorded",
+        "schema_version": 1,
+        "source_db": null,
+        "source_row_id": null,
+        "subject_id": "LRN-20261215181740-64574-11483",
+        "ts": "2026-12-16T02:17:40.953Z"
       }
     ],
     "nodes": [

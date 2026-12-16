@@ -173,10 +173,10 @@
                 "bounded",
                 "advisory"
               ],
-              "x-kernel-enforced-by": "hook"
+              "x-kernel-enforced-by": "agent"
             }
           },
-          "x-kernel-enforced-by": "hook"
+          "x-kernel-enforced-by": "agent"
         },
         "required": {
           "type": "array",
@@ -220,7 +220,7 @@
           "items": {
             "type": "string"
           },
-          "x-kernel-enforced-by": "hook"
+          "x-kernel-enforced-by": "agent"
         },
         "budget": {
           "type": "object",

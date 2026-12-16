@@ -222,8 +222,8 @@
           },
           "ts": {
             "type": "string",
-            "description": "RFC3339 timestamp recorded by guard-context for live bounded loads",
-            "x-kernel-enforced-by": "hook"
+            "description": "RFC3339 timestamp supplied by the agent for bounded loads",
+            "x-kernel-enforced-by": "agent"
           }
         }
       },

@@ -613,6 +613,28 @@ test_manifest_schemas_parse_as_json() {
   assert_exit_code 0 "$bad" "all schema files must parse as JSON"
 }
 
+test_manifest_enforcement_matches_runtime() {
+  python3 - "$PLUGIN_ROOT" <<'PYTEST'
+import json
+import pathlib
+import sys
+
+root = pathlib.Path(sys.argv[1])
+for name in ("handoff", "checkpoint"):
+    path = root / "schemas" / f"kernel.{name}.v1.schema.json"
+    schema = json.loads(path.read_text())
+    context = schema["properties"]["context"]["properties"]
+    for field in (context["policy"], context["policy"]["properties"]["mode"], context["forbidden"]):
+        assert field["x-kernel-enforced-by"] == "agent", (name, field)
+receipt = json.loads((root / "schemas/kernel.context-receipt.v1.schema.json").read_text())
+ts = receipt["properties"]["loads_beyond_manifest"]["items"]["properties"]["ts"]
+assert ts["x-kernel-enforced-by"] == "agent", ts
+for name in ("handoff", "checkpoint", "context-receipt"):
+    text = (root / "schemas" / f"kernel.{name}.v1.schema.json").read_text()
+    assert "guard-context" not in text, name
+PYTEST
+}
+
 test_manifest_validate_handoff_example() {
   local output
   output=$("$KM" validate "$FIXTURES/handoff-example.json" 2>&1)
@@ -750,6 +772,7 @@ run_test_suite() {
       ;;
     manifest)
       run_test "schemas parse as JSON" test_manifest_schemas_parse_as_json
+      run_test "context enforcement matches runtime" test_manifest_enforcement_matches_runtime
       run_test "handoff example validates" test_manifest_validate_handoff_example
       run_test "missing schema field rejected" test_manifest_validate_rejects_missing_schema_field
       run_test "git_diff rejects option injection" test_manifest_git_diff_rejects_option_injection

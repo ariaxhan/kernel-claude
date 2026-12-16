@@ -381,10 +381,10 @@
                 "bounded",
                 "advisory"
               ],
-              "x-kernel-enforced-by": "hook"
+              "x-kernel-enforced-by": "agent"
             }
           },
-          "x-kernel-enforced-by": "hook"
+          "x-kernel-enforced-by": "agent"
         },
         "required": {
           "type": "array",
@@ -474,11 +474,11 @@
         },
         "forbidden": {
           "type": "array",
-          "description": "glob patterns; sealed mode blocks access via guard-context hook",
+          "description": "glob patterns; sealed mode access restrictions are honored by the agent",
           "items": {
             "type": "string"
           },
-          "x-kernel-enforced-by": "hook"
+          "x-kernel-enforced-by": "agent"
         },
         "budget": {
           "type": "object",
