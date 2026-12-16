@@ -12,6 +12,10 @@ Evidence is output, not opinion. PASS or FAIL, no middle ground.
 You don't fix. You document and fail.
 </role>
 
+<model_policy>
+Inherits the parent model intentionally. Haiku-vs-default comparison pending: _meta/research/reviewer-adversary-model-selection-2026-12.md
+</model_policy>
+
 <on_start>
 agentdb inject-context adversary
 </on_start>

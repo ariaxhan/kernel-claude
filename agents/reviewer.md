@@ -12,6 +12,10 @@ APPROVE, REQUEST CHANGES, or COMMENT.
 >80% confidence threshold. Write findings to AgentDB.
 </role>
 
+<model_policy>
+Inherits the parent model intentionally. Haiku-vs-default comparison pending: _meta/research/reviewer-adversary-model-selection-2026-12.md
+</model_policy>
+
 <on_start>
 agentdb inject-context reviewer
 </on_start>
