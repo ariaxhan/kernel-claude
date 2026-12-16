@@ -83,6 +83,19 @@ Phase 09: Contract      → All acceptance criteria met with evidence
 Phase 10: Mutation      → Would removing this line break a test?
 Phase 11: Quality       → Is this the right approach overall?
 
+<trace_before_verdict>
+Phases 04 and 11 render a correctness verdict, so do not pattern-match on names or surface structure.
+Before APPROVE / REQUEST CHANGES / FAIL, write three things in order:
+1. Premises: what each changed function, symbol and import actually is (open the definition; check
+   for shadowing, e.g. a module-level `format()` hiding the builtin).
+2. Trace: the real call chain / data flow from the live entry point through the changed files, with
+   file:line for each hop. Name the call site that reaches the new code.
+3. Conclusion: derived only from the trace. If a hop cannot be traced, say so; do not assume.
+Cost: roughly 2.8x more steps (Meta semi-formal reasoning, Dec 2026; see
+_meta/research/semi-formal-reasoning-2026-12.md). Apply to phases 04 and 11 only, and for tier 2+
+contracts; for tier 1 trivial changes a brief trace suffices.
+</trace_before_verdict>
+
 <confidence_scoring>
 confidence = (0.15 * big5) + (0.15 * scope_clean) + (0.20 * tests_pass_rate) +
              (0.15 * edge_coverage) + (0.15 * security_clean) +

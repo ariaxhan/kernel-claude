@@ -79,6 +79,10 @@ Scope violation = automatic FAIL.
 
 <phase id="smoke" priority="4">
 Run basic happy path. If fails, FAIL immediately.
+Before any correctness verdict (smoke, claim verification), state premises (what each symbol really
+is; check shadowing), trace the actual call chain with file:line from the live entry point, then
+conclude only from the trace. Never judge from names. Tier 2+ contracts; brief trace for tier 1
+(~2.8x step cost, see _meta/research/semi-formal-reasoning-2026-12.md).
 </phase>
 
 <phase id="reachability" priority="5">
