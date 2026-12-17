@@ -22,6 +22,7 @@ _meta/agentdb/*.db
 _meta/agentdb/*.db-shm
 _meta/agentdb/*.db-wal
 _meta/agentdb/errors.log
+_meta/agentdb/agent.db.json
 
 # Logs
 _meta/logs/
