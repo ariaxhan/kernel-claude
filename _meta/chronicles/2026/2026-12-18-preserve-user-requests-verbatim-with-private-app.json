@@ -1,0 +1,25 @@
+{
+  "schema": "chronicle/v1",
+  "date": "2026-12-18",
+  "tier": 2,
+  "title": "Preserve user requests verbatim with private append-only evidence",
+  "authority": "",
+  "attempted": [
+    "Preserve user requests verbatim with private append-only evidence"
+  ],
+  "changed": [
+    "hooks/hooks.json",
+    "hooks/scripts/preserve-user-request.py",
+    "tests/test_preserve_user_request.py"
+  ],
+  "verified": [
+    "commit 89a46df pushed to git@github.com:ariaxhan/kernel-claude.git main"
+  ],
+  "failed": [],
+  "decisions": [],
+  "open": [],
+  "work_ids": [
+    "https://github.com/ariaxhan/kernel-claude/commit/89a46dfaaa03e195591d8f562e63e2f47a52a879"
+  ],
+  "artifacts": []
+}
