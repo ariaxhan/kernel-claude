@@ -845,6 +845,10 @@ cmd_contract() {
   local subcmd="${1:-}"
 
   case "$subcmd" in
+    -h|--help|help)
+      echo 'Usage: agentdb contract <json> | close [id|--stale] | list'
+      return 0
+      ;;
     close)
       shift
       cmd_contract_close "$@"
@@ -860,6 +864,7 @@ cmd_contract() {
       # Surgeons MUST verify git diff --name-only is a subset of constraints.files before commit.
       local content="$subcmd"
       [ -z "$content" ] && { echo "Usage: agentdb contract <json> | close [id|--stale] | list"; exit 1; }
+      python3 -c 'import json,sys; c=json.loads(sys.argv[1]); f=c["constraints"]["files"]; assert isinstance(f,list) and f and all(isinstance(p,str) and p for p in f), "constraints.files must be nonempty"' "$content" || return 1
       [ ! -f "$DB" ] && cmd_init >/dev/null
 
       local safe_content

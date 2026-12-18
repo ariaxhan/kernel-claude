@@ -23,6 +23,7 @@ class ContractScope(unittest.TestCase):
         self.contract({'files': ['src/*.py'], 'agent': 'lane-worker'})
         self.env = {**os.environ, 'CLAUDE_PROJECT_DIR': str(self.root), 'AGENTDB_ROOT': str(self.root)}
         self.cwd = self.root
+        self.role = 'lane-worker'
 
     def contract(self, constraints):
         self.db.execute('DELETE FROM context')
@@ -36,7 +37,8 @@ class ContractScope(unittest.TestCase):
                      if e['matcher'] == 'Write|Edit|Bash')
         command = entry['hooks'][0]['command'].replace('${CLAUDE_PLUGIN_ROOT}', str(ROOT))
         return subprocess.run([command], input=json.dumps({
-            'cwd': str(self.cwd), 'tool_name': tool, 'tool_input': inputs}),
+            'cwd': str(self.cwd), 'tool_name': tool, 'tool_input': inputs,
+            'agent_type': self.role}),
             text=True, capture_output=True, env=self.env)
 
     def test_live_denial(self):
@@ -102,13 +104,26 @@ class ContractScope(unittest.TestCase):
         self.assertEqual(self.call('Write', file_path='src/ok.py').returncode, 2)
 
     def test_surgeon_can_commit(self):
+        self.role = 'surgeon'
         self.contract({'files': ['src/*.py'], 'agent': 'surgeon'})
         self.assertEqual(self.call('Bash', command='git commit -m ok').returncode, 0)
 
     def test_no_contract_unrestricted(self):
+        self.role = ''
         self.db.execute('DELETE FROM context')
         self.db.commit()
         self.assertEqual(self.call('Write', file_path='any.py').returncode, 0)
+
+    def test_interactive_ignores_corrupt_worker_contract(self):
+        self.role = ''
+        self.db.execute("UPDATE context SET content='--help'")
+        self.db.commit()
+        self.assertEqual(self.call('Bash', command='agentdb contract close').returncode, 0)
+        self.assertEqual(self.call('Write', file_path='outside.py').returncode, 0)
+
+    def test_interactive_ignores_valid_worker_contract(self):
+        self.role = ''
+        self.assertEqual(self.call('Write', file_path='outside.py').returncode, 0)
 
 
 if __name__ == '__main__':

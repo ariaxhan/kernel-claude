@@ -61,6 +61,10 @@ def main():
     payload = json.load(sys.stdin)
     tool = payload['tool_name']
     inputs = payload['tool_input']
+    # Project-wide contracts belong to delegated agents, not the interactive
+    # coordinator. A stale or corrupt worker record must not lock out its owner.
+    if not payload.get('agent_type') and not payload.get('agent_id'):
+        return
     root = Path(os.environ.get('CLAUDE_PROJECT_DIR') or payload['cwd']).resolve()
     cwd = Path(payload.get('cwd', str(root))).resolve()
     db_path = database_root(cwd) / '_meta/agentdb/agent.db'
