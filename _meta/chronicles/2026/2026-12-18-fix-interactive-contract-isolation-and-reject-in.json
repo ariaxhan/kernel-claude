@@ -1,0 +1,25 @@
+{
+  "schema": "chronicle/v1",
+  "date": "2026-12-18",
+  "tier": 2,
+  "title": "Fix interactive contract isolation and reject invalid contract input",
+  "authority": "",
+  "attempted": [
+    "Fix interactive contract isolation and reject invalid contract input"
+  ],
+  "changed": [
+    "hooks/scripts/guard-contract-scope.py",
+    "orchestration/agentdb/agentdb",
+    "tests/test_contract_scope.py"
+  ],
+  "verified": [
+    "commit 64272b2 pushed to git@github.com:ariaxhan/kernel-claude.git main"
+  ],
+  "failed": [],
+  "decisions": [],
+  "open": [],
+  "work_ids": [
+    "https://github.com/ariaxhan/kernel-claude/commit/64272b2c281ebf6ac78d6474c2b6bec7e4d4aa3e"
+  ],
+  "artifacts": []
+}
