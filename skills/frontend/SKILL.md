@@ -85,6 +85,10 @@ of the same pick on different products should rhyme, never match.
 - For author-implemented drag actions, provide an equivalent click/tap path (such as move
   up/down controls) unless dragging is essential; keyboard access alone does not meet
   WCAG 2.2 SC 2.5.7 AA.
+- In a multi-step process, do not make users re-enter information already supplied in that
+  process. If it must appear again, prefill it or make the prior value selectable, except
+  when re-entry is essential, needed for security, or the value is no longer valid
+  (WCAG 2.2 SC 3.3.7 A).
 - Content-real: test realistic long/short copy plus empty, error, loading, and disabled states
   when the interface has them.
 - Performance: avoid decorative weight that delays the main content; size images, subset or
