@@ -50,6 +50,9 @@ kernel:
      merge commit; require satisfied checks on that commit. Earlier green runs do not
      qualify. If a required check is absent or pending, hold the merge and investigate
      its trigger (including `merge_group` for merge queues).
+     After adding a PR to a merge queue, check the required results on the queue's
+     temporary merge-group commit, whose SHA differs from the PR head; wait for the
+     queue outcome before reporting the PR merged.
      ([GitHub troubleshooting](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks))
 
 5. **Version + Tag** *(on a release)*
